@@ -1,0 +1,54 @@
+name: Recover missing WakaTime weeks
+
+on:
+  push:
+    branches: [fix/wakatime-archive-recovery]
+    paths: [".github/workflows/backfill.yml"]
+  workflow_dispatch:
+    inputs:
+      from:
+        description: First Monday to check (YYYY-MM-DD)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency: wakatime-${{ github.ref }}
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Verify
+        run: |
+          npm test
+          npm run lint
+          npm run format:check
+          npm run build
+      - name: Verify live OAuth response in temporary directory
+        run: npm run update -- --root "$RUNNER_TEMP/current"
+        env:
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+      - name: Recover closed weeks
+        id: recover
+        continue-on-error: true
+        env:
+          FROM: ${{ inputs.from || '2026-06-08' }}
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+        run: npm run backfill -- --from "$FROM"
+      - name: Commit complete weeks only
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "data: restore missing weekly WakaTime summaries"
+          file_pattern: "data/**/*.json"
+      - name: Report incomplete recovery
+        if: steps.recover.outcome == 'failure'
+        run: exit 1

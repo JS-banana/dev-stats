@@ -37,19 +37,25 @@ describe("runCli", () => {
     );
   });
 
-  it("fetches only ISO week summaries for live updates", async () => {
+  it("uses local Monday at a UTC Sunday boundary and excludes future days", async () => {
     const calls: string[] = [];
     const fetchMock = (async (input: string | URL | Request) => {
       calls.push(String(input));
-      return new Response(JSON.stringify({ data: [] }));
+      return Response.json({
+        data: [
+          { range: { date: "2026-12-28" }, grand_total: { total_seconds: 120 }, languages: [] },
+        ],
+      });
     }) as typeof fetch;
 
-    await runCli(
+    const result = await runCli(
       [
         "--root",
         await mkdtemp(join(tmpdir(), "ai-wakatime-cli-")),
         "--now",
-        "2026-05-30T00:00:00.000Z",
+        "2026-12-27T17:00:00.000Z",
+        "--timezone",
+        "Asia/Shanghai",
       ],
       {
         env: { WAKATIME_API_KEY: "secret" },
@@ -57,8 +63,11 @@ describe("runCli", () => {
       },
     );
 
+    const week = JSON.parse(await readFile(result.archivePath, "utf8"));
+    expect(week.week.end).toBe("2027-01-03");
+    expect(week.totals.dailyAverageSeconds).toBe(120);
     expect(calls).toEqual([
-      "https://wakatime.com/api/v1/users/current/summaries?start=2026-05-25&end=2026-05-31",
+      "https://api.wakatime.com/api/v1/users/current/summaries?start=2026-12-28&end=2026-12-28&timezone=Asia%2FShanghai",
     ]);
   });
 });

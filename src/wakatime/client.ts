@@ -21,7 +21,7 @@ export class WakaTimeClient {
 
   constructor(options: WakaTimeClientOptions) {
     this.apiKey = options.apiKey;
-    this.baseUrl = options.baseUrl ?? "https://wakatime.com/api/v1";
+    this.baseUrl = options.baseUrl ?? "https://api.wakatime.com/api/v1";
     this.fetchImpl = options.fetch ?? fetch;
   }
 
@@ -39,16 +39,24 @@ export class WakaTimeClient {
 
   private async request<T>(path: string): Promise<T> {
     const response = await this.fetchImpl(`${this.baseUrl}${path}`, {
+      signal: AbortSignal.timeout(30000),
       headers: {
-        Authorization: `Basic ${Buffer.from(this.apiKey).toString("base64")}`,
+        Authorization: `Bearer ${this.apiKey}`,
         Accept: "application/json",
       },
     });
 
-    if (!response.ok) {
-      throw new Error(`WakaTime request failed: ${response.status} ${response.statusText}`);
+    if (response.status !== 200) {
+      const hint =
+        response.status === 401 || response.status === 403
+          ? " — check the WakaTime OAuth token and read_summaries permission"
+          : "";
+      throw new Error(`WakaTime request failed: ${response.status}${hint}`);
     }
-
-    return (await response.json()) as T;
+    try {
+      return (await response.json()) as T;
+    } catch {
+      throw new Error("Invalid WakaTime JSON response");
+    }
   }
 }

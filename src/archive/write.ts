@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 import { renderHtmlPreview } from "../render/html-preview.js";
 import { renderAllCards } from "../render/svg-card.js";
@@ -16,21 +16,26 @@ export interface ArchiveWriteResult {
   previewPath: string;
 }
 
+export function archiveFile(root: string, week: WeeklyArchive["week"]) {
+  const [year, month] = week.start.split("-");
+  return join(root, "data", year, month, week.id + ".json");
+}
+
+export async function writeWeek(root: string, archive: WeeklyArchive, createOnly = false) {
+  const path = archiveFile(root, archive.week);
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, JSON.stringify(archive, null, 2) + "\n", { flag: createOnly ? "wx" : "w" });
+  return path;
+}
+
 export async function writeArchiveArtifacts(
   root: string,
   archive: WeeklyArchive,
 ): Promise<ArchiveWriteResult> {
-  const [year, month] = archive.week.start.split("-");
-  const dataDir = join(root, "data", year ?? "unknown", month ?? "unknown");
   const assetsDir = join(root, "assets");
   const publicDir = join(root, "public");
-  await Promise.all([
-    mkdir(dataDir, { recursive: true }),
-    mkdir(assetsDir, { recursive: true }),
-    mkdir(publicDir, { recursive: true }),
-  ]);
+  await Promise.all([mkdir(assetsDir, { recursive: true }), mkdir(publicDir, { recursive: true })]);
 
-  const archivePath = join(dataDir, `${archive.week.id}.json`);
   const languagePath = join(assetsDir, "wakatime-language.svg");
   const aiPath = join(assetsDir, "wakatime-ai.svg");
   const languageDarkPath = join(assetsDir, "wakatime-language-dark.svg");
@@ -38,7 +43,7 @@ export async function writeArchiveArtifacts(
   const previewPath = join(publicDir, "preview.html");
   const cards = renderAllCards(archive);
 
-  await writeFile(archivePath, `${JSON.stringify(archive, null, 2)}\n`);
+  const archivePath = await writeWeek(root, archive);
   await writeFile(languagePath, cards.language);
   await writeFile(aiPath, cards.ai);
   await writeFile(languageDarkPath, cards.languageDark);

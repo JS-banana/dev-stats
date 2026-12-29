@@ -32,3 +32,16 @@ export function getIsoWeekWindow(date = new Date()): IsoWeekWindow {
     end: formatDate(sunday),
   };
 }
+
+export function calendarDate(now: Date, timezone: string): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+export function shiftDate(date: string, days: number): string {
+  return formatDate(new Date(Date.parse(date) + days * DAY_MS));
+}
