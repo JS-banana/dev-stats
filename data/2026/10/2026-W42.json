@@ -1,47 +1,47 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-18T05:55:47.842Z",
+  "generatedAt": "2026-12-29T06:29:19.637Z",
   "week": {
     "id": "2026-W42",
     "start": "2026-10-12",
     "end": "2026-10-18"
   },
   "totals": {
-    "totalSeconds": 241425.279,
-    "humanReadable": "67 hrs 4 mins",
-    "dailyAverageSeconds": 34489.32557142857,
-    "humanReadableDailyAverage": "9 hrs 35 mins"
+    "totalSeconds": 246635.215,
+    "humanReadable": "68 hrs 31 mins",
+    "dailyAverageSeconds": 35233.60214285714,
+    "humanReadableDailyAverage": "9 hrs 47 mins"
   },
   "languages": [
     {
       "name": "Markdown",
-      "totalSeconds": 135809.117715,
-      "percent": 56.3,
-      "text": "37 hrs 43 mins"
+      "totalSeconds": 137281.856715,
+      "percent": 55.7,
+      "text": "38 hrs 8 mins"
     },
     {
       "name": "TypeScript",
-      "totalSeconds": 64817.398,
-      "percent": 26.8,
-      "text": "18 hrs"
+      "totalSeconds": 66536.986,
+      "percent": 27,
+      "text": "18 hrs 29 mins"
     },
     {
       "name": "JavaScript",
-      "totalSeconds": 21103.244,
-      "percent": 8.7,
-      "text": "5 hrs 52 mins"
+      "totalSeconds": 22178.885,
+      "percent": 9,
+      "text": "6 hrs 10 mins"
     },
     {
       "name": "Other",
-      "totalSeconds": 8661.414284999999,
-      "percent": 3.6,
+      "totalSeconds": 8624.757285,
+      "percent": 3.5,
       "text": "2 hrs 24 mins"
     },
     {
       "name": "CSS",
-      "totalSeconds": 4180.016,
-      "percent": 1.7,
-      "text": "1 hr 10 mins"
+      "totalSeconds": 4532.3859999999995,
+      "percent": 1.8,
+      "text": "1 hr 16 mins"
     },
     {
       "name": "Image (png)",
@@ -60,6 +60,12 @@
       "totalSeconds": 1550.0549999999998,
       "percent": 0.6,
       "text": "26 mins"
+    },
+    {
+      "name": "HTML",
+      "totalSeconds": 626.255,
+      "percent": 0.3,
+      "text": "10 mins"
     },
     {
       "name": "Java",
@@ -567,8 +573,8 @@
     },
     {
       "date": "2026-10-18",
-      "totalSeconds": 4978.611,
-      "humanReadable": "1 hr 22 mins",
+      "totalSeconds": 10188.547,
+      "humanReadable": "2 hrs 49 mins",
       "ai": {
         "additions": 560,
         "deletions": 71,
@@ -588,45 +594,57 @@
       "languages": [
         {
           "name": "Markdown",
-          "totalSeconds": 3346.273,
-          "percent": 67.21,
-          "text": "55 mins"
+          "totalSeconds": 4819.012,
+          "percent": 47.3,
+          "text": "1 hr 20 mins"
+        },
+        {
+          "name": "TypeScript",
+          "totalSeconds": 2005.508,
+          "percent": 19.68,
+          "text": "33 mins"
+        },
+        {
+          "name": "JavaScript",
+          "totalSeconds": 1243.477,
+          "percent": 12.2,
+          "text": "20 mins"
         },
         {
           "name": "JSON",
           "totalSeconds": 748.857,
-          "percent": 15.04,
+          "percent": 7.35,
           "text": "12 mins"
+        },
+        {
+          "name": "HTML",
+          "totalSeconds": 626.255,
+          "percent": 6.15,
+          "text": "10 mins"
         },
         {
           "name": "Python",
           "totalSeconds": 382.254,
-          "percent": 7.68,
+          "percent": 3.75,
           "text": "6 mins"
         },
         {
-          "name": "TypeScript",
-          "totalSeconds": 285.92,
-          "percent": 5.74,
-          "text": "4 mins"
-        },
-        {
-          "name": "JavaScript",
-          "totalSeconds": 167.836,
-          "percent": 3.37,
-          "text": "2 mins"
-        },
-        {
-          "name": "Other",
-          "totalSeconds": 36.657,
-          "percent": 0.74,
-          "text": "36 secs"
+          "name": "CSS",
+          "totalSeconds": 352.37,
+          "percent": 3.46,
+          "text": "5 mins"
         },
         {
           "name": "TSConfig",
           "totalSeconds": 10.814,
-          "percent": 0.22,
+          "percent": 0.11,
           "text": "10 secs"
+        },
+        {
+          "name": "Other",
+          "totalSeconds": 0,
+          "percent": 0,
+          "text": "0 secs"
         }
       ]
     }
