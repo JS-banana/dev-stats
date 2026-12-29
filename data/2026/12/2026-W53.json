@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T06:10:33.517Z",
+  "generatedAt": "2026-12-29T06:50:24.206Z",
   "week": {
     "id": "2026-W53",
     "start": "2026-12-28",
@@ -35,12 +35,18 @@
     "humanLineChangesTotal": 0,
     "aiSharePercent": 100,
     "humanSharePercent": 0,
-    "agentTotalCost": 0,
+    "agentTotalCost": 10.83441,
     "inputTokens": 423626,
     "outputTokens": 55990,
     "promptEventsTotal": 7,
     "sessions": 5,
-    "agents": []
+    "agents": [
+      {
+        "name": "GPT",
+        "lines": 12,
+        "cost": 10.83441
+      }
+    ]
   },
   "days": [
     {
@@ -56,12 +62,18 @@
         "humanLineChangesTotal": 0,
         "aiSharePercent": 100,
         "humanSharePercent": 0,
-        "agentTotalCost": 0,
+        "agentTotalCost": 10.83441,
         "inputTokens": 423626,
         "outputTokens": 55990,
         "promptEventsTotal": 7,
         "sessions": 5,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 12,
+            "cost": 10.83441
+          }
+        ]
       },
       "languages": [
         {
@@ -90,7 +102,7 @@
         "lineChangesTotal": 0,
         "humanLineChangesTotal": 0,
         "aiSharePercent": 0,
-        "humanSharePercent": 100,
+        "humanSharePercent": 0,
         "agentTotalCost": 0,
         "inputTokens": 0,
         "outputTokens": 0,
