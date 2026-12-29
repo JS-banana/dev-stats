@@ -87,3 +87,15 @@ describe("normalizeWakaTimeWeek", () => {
     ]);
   });
 });
+
+it("does not credit humans with 100% of changes when no lines changed", () => {
+  const archive = normalizeWakaTimeWeek(
+    { summaries: { data: [{ range: { date: "2026-05-25" }, grand_total: { total_seconds: 0 } }] } },
+    {
+      week: { id: "2026-W22", start: "2026-05-25", end: "2026-05-31" },
+      generatedAt: "2026-05-25T08:00:00Z",
+    },
+  );
+  expect(archive.ai.humanSharePercent).toBe(0);
+  expect(archive.days[0].ai.humanSharePercent).toBe(0);
+});

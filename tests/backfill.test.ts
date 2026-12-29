@@ -1,9 +1,10 @@
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { runCli } from "../src/cli.js";
 import { describe, expect, it } from "vitest";
 
-import { backfill } from "../src/backfill.js";
+import { backfill, finalizePrevious } from "../src/backfill.js";
 
 const makeRoot = () => mkdtemp(join(tmpdir(), "dev-stats-"));
 const now = new Date("2027-01-04T03:00:00Z");
@@ -90,4 +91,74 @@ describe("backfill", () => {
     ).rejects.toThrow(/2026-W52/);
     expect(JSON.parse(await readFile(path(root), "utf8")).days).toHaveLength(7);
   });
+});
+
+describe("finalizePrevious", () => {
+  it("refreshes the unfinished Sunday only, leaves the card alone and runs once", async () => {
+    const root = await makeRoot();
+    const { cards } = await runCli(["--root", root, "--now", "2027-01-03T04:00:00Z"], {
+      env: { WAKATIME_API_KEY: "test" },
+      fetch: async () => Response.json({ data: week() }),
+    });
+    const card = await readFile(cards.languagePath, "utf8");
+    const calls: string[] = [];
+    const options = {
+      root,
+      now,
+      token: "test",
+      fetch: async (url: URL | Request | string) => {
+        calls.push(String(url));
+        return Response.json({
+          data: [{ ...week()[6], grand_total: { total_seconds: 90, ai_input_tokens: 10 } }],
+        });
+      },
+    };
+    await finalizePrevious(options);
+    await finalizePrevious(options);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toContain("start=2027-01-03&end=2027-01-03");
+    const closed = JSON.parse(await readFile(path(root), "utf8"));
+    expect(closed.days).toHaveLength(7);
+    expect(closed.totals.totalSeconds).toBe(240);
+    expect(closed.ai.inputTokens).toBe(25);
+    expect(await readFile(cards.languagePath, "utf8")).toBe(card);
+  });
+  it("keeps the last good JSON on incomplete refresh", async () => {
+    const root = await makeRoot();
+    await runCli(["--root", root, "--now", "2027-01-03T04:00:00Z"], {
+      env: { WAKATIME_API_KEY: "test" },
+      fetch: async () => Response.json({ data: week() }),
+    });
+    const before = await readFile(path(root), "utf8");
+    await expect(
+      finalizePrevious({
+        root,
+        now,
+        token: "test",
+        fetch: async () => Response.json({ data: [] }),
+      }),
+    ).rejects.toThrow();
+    expect(await readFile(path(root), "utf8")).toBe(before);
+  });
+});
+
+it("only revisits provisional archives on request and blocks a daily regression", async () => {
+  const root = await makeRoot();
+  await runCli(["--root", root, "--now", "2027-01-03T04:00:00Z"], {
+    env: { WAKATIME_API_KEY: "test" },
+    fetch: async () => Response.json({ data: week() }),
+  });
+  const before = await readFile(path(root), "utf8");
+  const options = {
+    root,
+    from,
+    token: "test",
+    now,
+    finalize: true,
+    fetch: async () =>
+      Response.json({ data: [{ ...week()[6], grand_total: { total_seconds: 0 } }] }),
+  };
+  await backfill({ ...options, finalize: false });
+  await expect(backfill(options)).rejects.toThrow(/2026-W53/);
+  expect(await readFile(path(root), "utf8")).toBe(before);
 });

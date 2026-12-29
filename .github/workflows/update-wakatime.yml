@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: "18 1 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-wakatime.yml"
+      - "src/**"
+      - "package*.json"
+
+concurrency: wakatime-${{ github.ref }}
 
 permissions:
   contents: write
@@ -11,6 +19,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,8 +45,19 @@ jobs:
         env:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
 
+      - name: Close last week
+        id: close_week
+        continue-on-error: true
+        run: npm run backfill -- --previous
+        env:
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: update wakatime archive"
           file_pattern: "data/**/*.json assets/*.svg public/*.html"
+
+      - name: Report incomplete previous week
+        if: steps.close_week.outcome == 'failure'
+        run: exit 1

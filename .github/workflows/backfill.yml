@@ -41,13 +41,13 @@ jobs:
         id: recover
         continue-on-error: true
         env:
-          FROM: ${{ inputs.from || '2026-06-08' }}
+          FROM: ${{ inputs.from || '2026-05-25' }}
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-        run: npm run backfill -- --from "$FROM"
+        run: npm run backfill -- --from "$FROM" --finalize
       - name: Commit complete weeks only
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "data: restore missing weekly WakaTime summaries"
+          commit_message: "data: close provisional weeks using verified end-of-week activity"
           file_pattern: "data/**/*.json"
       - name: Report incomplete recovery
         if: steps.recover.outcome == 'failure'

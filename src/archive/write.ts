@@ -21,6 +21,23 @@ export function archiveFile(root: string, week: WeeklyArchive["week"]) {
   return join(root, "data", year, month, week.id + ".json");
 }
 
+// Compare individual observations. Older archives used rolling weekly totals.
+export function assertNoLoss(saved: WeeklyArchive, next: WeeklyArchive) {
+  for (const old of saved.days) {
+    const day = next.days.find((item) => item.date === old.date);
+    if (
+      (day?.totalSeconds ?? 0) < old.totalSeconds ||
+      (day?.ai.inputTokens ?? 0) < old.ai.inputTokens ||
+      (day?.ai.outputTokens ?? 0) < old.ai.outputTokens ||
+      (day?.ai.lineChangesTotal ?? 0) < old.ai.lineChangesTotal ||
+      (day?.ai.agentTotalCost ?? 0) < old.ai.agentTotalCost ||
+      (old.languages.length > 0 && !day?.languages.length)
+    ) {
+      throw new Error("Activity decreased on " + old.date);
+    }
+  }
+}
+
 export async function writeWeek(root: string, archive: WeeklyArchive, createOnly = false) {
   const path = archiveFile(root, archive.week);
   await mkdir(dirname(path), { recursive: true });

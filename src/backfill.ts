@@ -3,11 +3,11 @@ import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { archiveFile, writeWeek } from "./archive/write.js";
+import { archiveFile, assertNoLoss, writeWeek } from "./archive/write.js";
 import { calendarDate, getIsoWeekWindow, shiftDate } from "./date/week.js";
 import { WakaTimeClient } from "./wakatime/client.js";
-import { normalizeWakaTimeWeek } from "./wakatime/normalize.js";
-import type { WakaTimeSummaryDay } from "./wakatime/types.js";
+import { aggregateDays, normalizeWakaTimeWeek } from "./wakatime/normalize.js";
+import type { WakaTimeSummaryDay, WeeklyArchive } from "./wakatime/types.js";
 import { checkedDays } from "./wakatime/validate.js";
 
 interface BackfillOptions {
@@ -18,6 +18,7 @@ interface BackfillOptions {
   token?: string;
   fetch?: typeof fetch;
   file?: string;
+  finalize?: boolean;
 }
 
 async function readDays(file: string): Promise<WakaTimeSummaryDay[]> {
@@ -39,6 +40,7 @@ export async function backfill({
   token,
   fetch,
   file,
+  finalize = false,
 }: BackfillOptions) {
   if (
     !/^\d{4}-\d{2}-\d{2}$/.test(from) ||
@@ -54,56 +56,88 @@ export async function backfill({
   const client = token && !file ? new WakaTimeClient({ apiKey: token, fetch }) : undefined;
   if (!client && !exported) throw new Error("Provide WAKATIME_API_KEY or --file");
   const failed: string[] = [];
-  for (let start = from; start < current.start; start = shiftDate(start, 7)) {
-    const week = getIsoWeekWindow(new Date(start));
-    if (existsSync(archiveFile(root, week))) continue;
+  for (let monday = from; monday < current.start; monday = shiftDate(monday, 7)) {
+    const week = getIsoWeekWindow(new Date(monday));
+    const path = archiveFile(root, week);
+    const exists = existsSync(path);
+    if (exists && !finalize) continue;
     try {
+      const saved: WeeklyArchive | undefined = exists
+        ? JSON.parse(await readFile(path, "utf8"))
+        : undefined;
+      // Everything before the last sync day is settled. Refresh its partial
+      // day and the remainder, including Sunday night, after the week ends.
+      const start = saved ? calendarDate(new Date(saved.generatedAt), timezone) : monday;
+      if (start > week.end) continue;
+      const prefix = saved?.days.filter((day) => day.date < start) ?? [];
+      if (
+        (saved && saved.week.id !== week.id) ||
+        shiftDate(monday, prefix.length) !== start ||
+        prefix.some((day, i) => day.date !== shiftDate(monday, i))
+      ) {
+        throw new Error("Invalid stored week");
+      }
       const data = client
         ? (await client.fetchSummaries({ start, end: week.end, timezone })).data
         : exported?.filter(
             (day) => day.range?.date && day.range.date >= start && day.range.date <= week.end,
           );
       const days = checkedDays(data, start, week.end);
-      const archive = normalizeWakaTimeWeek(
-        { summaries: { data: days } },
-        { week, generatedAt: now.toISOString() },
-      );
-      await writeWeek(root, archive, true);
-      console.log("Recovered " + week.id);
+      const options = { week, generatedAt: now.toISOString() };
+      const tail = normalizeWakaTimeWeek({ summaries: { data: days } }, options);
+      const archive = aggregateDays([...prefix, ...tail.days], options);
+      if (saved) assertNoLoss(saved, archive);
+      await writeWeek(root, archive, !saved);
+      console.log((saved ? "Finalized " : "Recovered ") + week.id);
     } catch (error) {
-      failed.push(week.id);
       const message = error instanceof Error ? error.message : "";
-      console.error(
-        week.id +
-          " " +
-          (/^(WakaTime request failed:|Invalid or missing summary|Duplicate or unexpected|Missing daily)/.test(
-            message,
-          )
-            ? message
-            : "Cannot validate or write summaries"),
-      );
+      const safe =
+        /^(WakaTime request failed:|Invalid or missing summary|Duplicate or unexpected|Missing daily|Activity decreased)/.test(
+          message,
+        );
+      failed.push(week.id + " (" + (safe ? message : "cannot validate or write summaries") + ")");
     }
   }
   if (failed.length) throw new Error("Unresolved weeks: " + failed.join(", "));
+}
+
+export function finalizePrevious(options: Omit<BackfillOptions, "from" | "file" | "finalize">) {
+  const today = calendarDate(options.now, options.timezone ?? "Asia/Shanghai");
+  return backfill({
+    ...options,
+    from: shiftDate(getIsoWeekWindow(new Date(today)).start, -7),
+    finalize: true,
+  });
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const { values } = parseArgs({
     options: {
       from: { type: "string" },
+      previous: { type: "boolean" },
+      finalize: { type: "boolean" },
       timezone: { type: "string" },
       file: { type: "string" },
       root: { type: "string" },
     },
   });
-  backfill({
+  const options = {
     root: values.root ?? process.cwd(),
-    from: values.from ?? "",
     timezone: values.timezone,
-    file: values.file,
     now: new Date(),
     token: process.env.WAKATIME_API_KEY,
-  }).catch((e: unknown) => {
+  };
+  if (values.previous && (values.from || values.file))
+    throw new Error("--previous cannot be combined with --file or --from");
+  const run = values.previous
+    ? finalizePrevious(options)
+    : backfill({
+        ...options,
+        from: values.from ?? "",
+        file: values.file,
+        finalize: values.finalize,
+      });
+  run.catch((e: unknown) => {
     console.error(
       e instanceof SyntaxError
         ? "Invalid JSON export"
