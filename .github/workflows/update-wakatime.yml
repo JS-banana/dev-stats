@@ -58,6 +58,9 @@ jobs:
           commit_message: "chore: update wakatime archive"
           file_pattern: "data/**/*.json assets/*.svg public/*.html"
 
+      - name: Check archive continuity and totals
+        run: npm run check:archive
+
       - name: Report incomplete previous week
         if: steps.close_week.outcome == 'failure'
         run: exit 1

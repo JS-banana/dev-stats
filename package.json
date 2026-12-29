@@ -13,7 +13,8 @@
     "format:check": "prettier README.md \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{js,json,ts}\" \".github/**/*.yml\" --check",
     "update": "node --import tsx src/cli.ts",
     "preview": "node --import tsx src/cli.ts --root .preview --now 2026-05-30T00:00:00Z --fixture tests/fixtures/wakatime-week.json",
-    "backfill": "node --import tsx src/backfill.ts"
+    "backfill": "node --import tsx src/backfill.ts",
+    "check:archive": "node --import tsx src/archive/audit.ts"
   },
   "engines": {
     "node": ">=22"

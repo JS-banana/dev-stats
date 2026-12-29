@@ -1,9 +1,12 @@
 name: Recover missing WakaTime weeks
 
 on:
-  push:
-    branches: [fix/wakatime-archive-recovery]
-    paths: [".github/workflows/backfill.yml"]
+  workflow_dispatch:
+    inputs:
+      from:
+        description: First Monday to check (YYYY-MM-DD)
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -27,49 +30,18 @@ jobs:
           npm run lint
           npm run format:check
           npm run build
-      - name: Complete six partial weeks and keep original daily AI on conflicting days
+      - name: Recover closed weeks
+        id: recover
+        continue-on-error: true
         env:
+          FROM: ${{ inputs.from }}
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-        run: |
-          node --input-type=module <<'NODE'
-          import {readFile} from "node:fs/promises";
-          import {archiveFile, assertNoLoss, writeWeek} from "./dist/src/archive/write.js";
-          import {WakaTimeClient} from "./dist/src/wakatime/client.js";
-          import {calendarDate, getIsoWeekWindow} from "./dist/src/date/week.js";
-          import {checkedDays} from "./dist/src/wakatime/validate.js";
-          import {aggregateDays, normalizeWakaTimeWeek} from "./dist/src/wakatime/normalize.js";
-          const timezone = "Asia/Shanghai";
-          const client = new WakaTimeClient({apiKey:process.env.WAKATIME_API_KEY});
-          const candidates=[];
-          for(const monday of ["2026-06-01","2026-06-15","2026-06-22","2026-06-29","2026-07-06","2026-10-12"]){
-            const week=getIsoWeekWindow(new Date(monday));
-            const old=JSON.parse(await readFile(archiveFile(".",week),"utf8"));
-            const start=calendarDate(new Date(old.generatedAt),timezone);
-            if(start>week.end || old.week.id!==week.id) throw Error("Unexpected stored date for "+week.id);
-            const options={week,generatedAt:new Date().toISOString()};
-            const response=await client.fetchSummaries({start,end:week.end,timezone});
-            const data=checkedDays(response.data,start,week.end);
-            const tail=normalizeWakaTimeWeek({summaries:{data}},options);
-            for(const day of tail.days){
-              const saved=old.days.find(d=>d.date===day.date);
-              if(!saved) throw Error("Missing original day");
-              try{
-                assertNoLoss({...old,days:[saved]},tail);
-              }catch(error){
-                if(!error.message.startsWith("Activity decreased on ")) throw error;
-                console.log("Keep original AI snapshot for "+day.date+" because "+error.message);
-                day.ai=saved.ai;
-              }
-            }
-            const combined=aggregateDays([...old.days.filter(d=>d.date<start),...tail.days],options);
-            if(combined.days.length!==7 || combined.days.some((d,i)=>d.date!==old.days[i].date)) throw Error("Invalid date sequence");
-            assertNoLoss(old,combined);
-            candidates.push(combined);
-          }
-          for (const next of candidates) await writeWeek(".",next);
-          NODE
-      - name: Commit validated closed weeks
+        run: npm run backfill -- --from "$FROM"
+      - name: Commit complete weeks only
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "data: complete six partial weeks and retain conflicting daily AI snapshots"
+          commit_message: "data: restore missing weekly WakaTime summaries"
           file_pattern: "data/**/*.json"
+      - name: Report incomplete recovery
+        if: steps.recover.outcome == 'failure'
+        run: exit 1

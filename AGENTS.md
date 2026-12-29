@@ -4,11 +4,11 @@
 
 这是一个面向个人仓库的 WakaTime 周数据归档与 GitHub README SVG 卡片生成工具。当前版本通过 WakaTime API 拉取周数据，归一化后写入仓库 JSON，并生成可直接嵌入 README 的静态 SVG。
 
-当前不是公开多用户服务，不做 OAuth，不接数据库，不默认使用 Gist 或 GitHub Issues 归档。
+当前不是公开多用户服务，仅使用个人 OAuth 令牌读取统计，不托管 OAuth 授权流程，不接数据库，不默认使用 Gist 或 GitHub Issues 归档。
 
 ## 基本要求
 
-- 不要泄露、打印、提交或写入公开产物中的 `WAKATIME_API_KEY`。
+- `WAKATIME_API_KEY` 沿用旧变量名，值为个人 OAuth 令牌。禁止打印、提交或写入公开产物。
 - 遇到账号、权限、密钥、远程发布或不可逆操作问题，先停下来问用户。
 - 只做当前任务需要的改动，不顺手重构无关代码。
 
@@ -39,7 +39,7 @@
 - 默认不要保存 `diagnostics`。
 - SVG 产物包括 `Weekly Coding Stats` 和 `Weekly AI Stats` 两类卡片，每类都有浅色和深色变体。
 - README 可使用 `public/dev-stats-card-reference.png` 作为设计效果图；真实可嵌入产物仍以 `assets/*.svg` 为准。
-- 预览页写入 `public/preview.html`。
+- 正式预览页写入 `public/preview.html`，测试预览仅写入 `.preview/`。历史补录只写周 JSON。
 
 如果要改变数据 shape、归档路径、卡片文件名或公开产物内容，必须同步更新测试和 README；若本地维护了 `docs/`，也要同步更新对应上下文。
 
