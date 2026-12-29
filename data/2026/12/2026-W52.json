@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-29T06:17:15.859Z",
+  "week": {
+    "id": "2026-W52",
+    "start": "2026-12-21",
+    "end": "2026-12-27"
+  },
+  "totals": {
+    "totalSeconds": 179094.124175,
+    "humanReadable": "49 hrs 45 mins",
+    "dailyAverageSeconds": 25584.874882142856,
+    "humanReadableDailyAverage": "7 hrs 6 mins"
+  },
+  "languages": [
+    {
+      "name": "Other",
+      "totalSeconds": 92815.95585599999,
+      "percent": 51.8,
+      "text": "25 hrs 47 mins"
+    },
+    {
+      "name": "Markdown",
+      "totalSeconds": 35670.238942,
+      "percent": 19.9,
+      "text": "9 hrs 55 mins"
+    },
+    {
+      "name": "Rust",
+      "totalSeconds": 20960.87885,
+      "percent": 11.7,
+      "text": "5 hrs 49 mins"
+    },
+    {
+      "name": "Swift",
+      "totalSeconds": 15880.981996999999,
+      "percent": 8.9,
+      "text": "4 hrs 25 mins"
+    },
+    {
+      "name": "TypeScript",
+      "totalSeconds": 6972.856621,
+      "percent": 3.9,
+      "text": "1 hr 56 mins"
+    },
+    {
+      "name": "Python",
+      "totalSeconds": 2258.8739729999998,
+      "percent": 1.3,
+      "text": "38 mins"
+    },
+    {
+      "name": "Objective-C",
+      "totalSeconds": 870.52,
+      "percent": 0.5,
+      "text": "15 mins"
+    },
+    {
+      "name": "Image (jpeg)",
+      "totalSeconds": 856.052,
+      "percent": 0.5,
+      "text": "14 mins"
+    },
+    {
+      "name": "JavaScript",
+      "totalSeconds": 630.021,
+      "percent": 0.4,
+      "text": "11 mins"
+    },
+    {
+      "name": "JSON",
+      "totalSeconds": 593.447,
+      "percent": 0.3,
+      "text": "10 mins"
+    },
+    {
+      "name": "Image (png)",
+      "totalSeconds": 577.186,
+      "percent": 0.3,
+      "text": "10 mins"
+    },
+    {
+      "name": "C",
+      "totalSeconds": 339.572,
+      "percent": 0.2,
+      "text": "6 mins"
+    },
+    {
+      "name": "DIGITAL Command Language",
+      "totalSeconds": 180.299,
+      "percent": 0.1,
+      "text": "3 mins"
+    },
+    {
+      "name": "Diff",
+      "totalSeconds": 114.26505499999999,
+      "percent": 0.1,
+      "text": "2 mins"
+    },
+    {
+      "name": "YAML",
+      "totalSeconds": 96.917,
+      "percent": 0.1,
+      "text": "2 mins"
+    },
+    {
+      "name": "HTML",
+      "totalSeconds": 90.561881,
+      "percent": 0.1,
+      "text": "2 mins"
+    },
+    {
+      "name": "Bash",
+      "totalSeconds": 83.715,
+      "percent": 0,
+      "text": "1 min"
+    },
+    {
+      "name": "Git Config",
+      "totalSeconds": 59.261,
+      "percent": 0,
+      "text": "1 min"
+    },
+    {
+      "name": "Docker",
+      "totalSeconds": 15.12,
+      "percent": 0,
+      "text": "0 mins"
+    },
+    {
+      "name": "INI",
+      "totalSeconds": 11.602,
+      "percent": 0,
+      "text": "0 mins"
+    },
+    {
+      "name": "CSS",
+      "totalSeconds": 9.879,
+      "percent": 0,
+      "text": "0 mins"
+    },
+    {
+      "name": "Git",
+      "totalSeconds": 5.92,
+      "percent": 0,
+      "text": "0 mins"
+    },
+    {
+      "name": "Makefile",
+      "totalSeconds": 0,
+      "percent": 0,
+      "text": "0 mins"
+    },
+    {
+      "name": "systemd",
+      "totalSeconds": 0,
+      "percent": 0,
+      "text": "0 mins"
+    },
+    {
+      "name": "Java",
+      "totalSeconds": 0,
+      "percent": 0,
+      "text": "0 mins"
+    },
+    {
+      "name": "JSON with Comments",
+      "totalSeconds": 0,
+      "percent": 0,
+      "text": "0 mins"
+    },
+    {
+      "name": "Roff",
+      "totalSeconds": 0,
+      "percent": 0,
+      "text": "0 mins"
+    }
+  ],
+  "ai": {
+    "additions": 5670,
+    "deletions": 188,
+    "humanAdditions": 100,
+    "humanDeletions": 193,
+    "lineChangesTotal": 5858,
+    "humanLineChangesTotal": 293,
+    "aiSharePercent": 95.2,
+    "humanSharePercent": 4.8,
+    "agentTotalCost": 0,
+    "inputTokens": 35722892,
+    "outputTokens": 6079334,
+    "promptEventsTotal": 483,
+    "sessions": 327,
+    "agents": []
+  },
+  "days": [
+    {
+      "date": "2026-12-21",
+      "totalSeconds": 25765.089456,
+      "humanReadable": "7 hrs 9 mins",
+      "ai": {
+        "additions": 987,
+        "deletions": 23,
+        "humanAdditions": 0,
+        "humanDeletions": 0,
+        "lineChangesTotal": 1010,
+        "humanLineChangesTotal": 0,
+        "aiSharePercent": 100,
+        "humanSharePercent": 0,
+        "agentTotalCost": 0,
+        "inputTokens": 2104774,
+        "outputTokens": 420667,
+        "promptEventsTotal": 57,
+        "sessions": 11,
+        "agents": []
+      },
+      "languages": [
+        {
+          "name": "Swift",
+          "totalSeconds": 10047.490456,
+          "percent": 39,
+          "text": "2 hrs 47 mins"
+        },
+        {
+          "name": "Markdown",
+          "totalSeconds": 6407.865793,
+          "percent": 24.87,
+          "text": "1 hr 46 mins"
+        },
+        {
+          "name": "Other",
+          "totalSeconds": 6322.786234,
+          "percent": 24.54,
+          "text": "1 hr 45 mins"
+        },
+        {
+          "name": "Python",
+          "totalSeconds": 1802.452973,
+          "percent": 7,
+          "text": "30 mins"
+        },
+        {
+          "name": "Image (jpeg)",
+          "totalSeconds": 856.052,
+          "percent": 3.32,
+          "text": "14 mins"
+        },
+        {
+          "name": "TypeScript",
+          "totalSeconds": 155.524,
+          "percent": 0.6,
+          "text": "2 mins"
+        },
+        {
+          "name": "JSON",
+          "totalSeconds": 69.054,
+          "percent": 0.27,
+          "text": "1 min"
+        },
+        {
+          "name": "Git Config",
+          "totalSeconds": 59.261,
+          "percent": 0.23,
+          "text": "59 secs"
+        },
+        {
+          "name": "YAML",
+          "totalSeconds": 44.603,
+          "percent": 0.17,
+          "text": "44 secs"
+        },
+        {
+          "name": "Makefile",
+          "totalSeconds": 0,
+          "percent": 0,
+          "text": "0 secs"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "totalSeconds": 21999.282,
+      "humanReadable": "6 hrs 6 mins",
+      "ai": {
+        "additions": 357,
+        "deletions": 3,
+        "humanAdditions": 0,
+        "humanDeletions": 0,
+        "lineChangesTotal": 360,
+        "humanLineChangesTotal": 0,
+        "aiSharePercent": 100,
+        "humanSharePercent": 0,
+        "agentTotalCost": 0,
+        "inputTokens": 1697612,
+        "outputTokens": 305859,
+        "promptEventsTotal": 52,
+        "sessions": 57,
+        "agents": []
+      },
+      "languages": [
+        {
+          "name": "Other",
+          "totalSeconds": 19618.232,
+          "percent": 89.18,
+          "text": "5 hrs 26 mins"
+        },
+        {
+          "name": "TypeScript",
+          "totalSeconds": 1217.895,
+          "percent": 5.54,
+          "text": "20 mins"
+        },
+        {
+          "name": "Image (png)",
+          "totalSeconds": 577.186,
+          "percent": 2.62,
+          "text": "9 mins"
+        },
+        {
+          "name": "Markdown",
+          "totalSeconds": 549.038,
+          "percent": 2.5,
+          "text": "9 mins"
+        },
+        {
+          "name": "Swift",
+          "totalSeconds": 30.052,
+          "percent": 0.14,
+          "text": "30 secs"
+        },
+        {
+          "name": "JSON",
+          "totalSeconds": 6.879,
+          "percent": 0.03,
+          "text": "6 secs"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "totalSeconds": 17984.527,
+      "humanReadable": "4 hrs 59 mins",
+      "ai": {
+        "additions": 68,
+        "deletions": 4,
+        "humanAdditions": 51,
+        "humanDeletions": 1,
+        "lineChangesTotal": 72,
+        "humanLineChangesTotal": 52,
+        "aiSharePercent": 58.1,
+        "humanSharePercent": 41.9,
+        "agentTotalCost": 0,
+        "inputTokens": 831583,
+        "outputTokens": 59206,
+        "promptEventsTotal": 54,
+        "sessions": 38,
+        "agents": []
+      },
+      "languages": [
+        {
+          "name": "Other",
+          "totalSeconds": 10022.724,
+          "percent": 55.73,
+          "text": "2 hrs 47 mins"
+        },
+        {
+          "name": "Markdown",
+          "totalSeconds": 6304.939,
+          "percent": 35.06,
+          "text": "1 hr 45 mins"
+        },
+        {
+          "name": "TypeScript",
+          "totalSeconds": 944.285,
+          "percent": 5.25,
+          "text": "15 mins"
+        },
+        {
+          "name": "JSON",
+          "totalSeconds": 401.692,
+          "percent": 2.23,
+          "text": "6 mins"
+        },
+        {
+          "name": "DIGITAL Command Language",
+          "totalSeconds": 180.299,
+          "percent": 1,
+          "text": "3 mins"
+        },
+        {
+          "name": "Bash",
+          "totalSeconds": 66.114,
+          "percent": 0.37,
+          "text": "1 min"
+        },
+        {
+          "name": "YAML",
+          "totalSeconds": 37.753,
+          "percent": 0.21,
+          "text": "37 secs"
+        },
+        {
+          "name": "Docker",
+          "totalSeconds": 15.119,
+          "percent": 0.08,
+          "text": "15 secs"
+        },
+        {
+          "name": "INI",
+          "totalSeconds": 11.602,
+          "percent": 0.06,
+          "text": "11 secs"
+        },
+        {
+          "name": "systemd",
+          "totalSeconds": 0,
+          "percent": 0,
+          "text": "0 secs"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "totalSeconds": 27219.18,
+      "humanReadable": "7 hrs 33 mins",
+      "ai": {
+        "additions": 1145,
+        "deletions": 22,
+        "humanAdditions": 2,
+        "humanDeletions": 2,
+        "lineChangesTotal": 1167,
+        "humanLineChangesTotal": 4,
+        "aiSharePercent": 99.7,
+        "humanSharePercent": 0.3,
+        "agentTotalCost": 0,
+        "inputTokens": 3258994,
+        "outputTokens": 462866,
+        "promptEventsTotal": 83,
+        "sessions": 42,
+        "agents": []
+      },
+      "languages": [
+        {
+          "name": "Markdown",
+          "totalSeconds": 13753.816149,
+          "percent": 50.53,
+          "text": "3 hrs 49 mins"
+        },
+        {
+          "name": "Other",
+          "totalSeconds": 5811.004681,
+          "percent": 21.35,
+          "text": "1 hr 36 mins"
+        },
+        {
+          "name": "Swift",
+          "totalSeconds": 5064.364,
+          "percent": 18.61,
+          "text": "1 hr 24 mins"
+        },
+        {
+          "name": "TypeScript",
+          "totalSeconds": 2007.69517,
+          "percent": 7.38,
+          "text": "33 mins"
+        },
+        {
+          "name": "JavaScript",
+          "totalSeconds": 555.745,
+          "percent": 2.04,
+          "text": "9 mins"
+        },
+        {
+          "name": "JSON",
+          "totalSeconds": 20.635,
+          "percent": 0.08,
+          "text": "20 secs"
+        },
+        {
+          "name": "Git",
+          "totalSeconds": 5.92,
+          "percent": 0.02,
+          "text": "5 secs"
+        },
+        {
+          "name": "Java",
+          "totalSeconds": 0,
+          "percent": 0,
+          "text": "0 secs"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "totalSeconds": 11462.433145,
+      "humanReadable": "3 hrs 11 mins",
+      "ai": {
+        "additions": 80,
+        "deletions": 1,
+        "humanAdditions": 47,
+        "humanDeletions": 190,
+        "lineChangesTotal": 81,
+        "humanLineChangesTotal": 237,
+        "aiSharePercent": 25.5,
+        "humanSharePercent": 74.5,
+        "agentTotalCost": 0,
+        "inputTokens": 299529,
+        "outputTokens": 16269,
+        "promptEventsTotal": 15,
+        "sessions": 7,
+        "agents": []
+      },
+      "languages": [
+        {
+          "name": "Other",
+          "totalSeconds": 6386.046694,
+          "percent": 55.71,
+          "text": "1 hr 46 mins"
+        },
+        {
+          "name": "Markdown",
+          "totalSeconds": 3387.554,
+          "percent": 29.55,
+          "text": "56 mins"
+        },
+        {
+          "name": "TypeScript",
+          "totalSeconds": 1579.083451,
+          "percent": 13.78,
+          "text": "26 mins"
+        },
+        {
+          "name": "JSON",
+          "totalSeconds": 95.187,
+          "percent": 0.83,
+          "text": "1 min"
+        },
+        {
+          "name": "YAML",
+          "totalSeconds": 14.561,
+          "percent": 0.13,
+          "text": "14 secs"
+        },
+        {
+          "name": "Docker",
+          "totalSeconds": 0.001,
+          "percent": 0,
+          "text": "0 secs"
+        },
+        {
+          "name": "JSON with Comments",
+          "totalSeconds": 0,
+          "percent": 0,
+          "text": "0 secs"
+        },
+        {
+          "name": "Bash",
+          "totalSeconds": 0,
+          "percent": 0,
+          "text": "0 secs"
+        },
+        {
+          "name": "INI",
+          "totalSeconds": 0,
+          "percent": 0,
+          "text": "0 secs"
+        },
+        {
+          "name": "systemd",
+          "totalSeconds": 0,
+          "percent": 0,
+          "text": "0 secs"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "totalSeconds": 34760.370986,
+      "humanReadable": "9 hrs 39 mins",
+      "ai": {
+        "additions": 173,
+        "deletions": 0,
+        "humanAdditions": 0,
+        "humanDeletions": 0,
+        "lineChangesTotal": 173,
+        "humanLineChangesTotal": 0,
+        "aiSharePercent": 100,
+        "humanSharePercent": 0,
+        "agentTotalCost": 0,
+        "inputTokens": 14859984,
+        "outputTokens": 2449834,
+        "promptEventsTotal": 104,
+        "sessions": 78,
+        "agents": []
+      },
+      "languages": [
+        {
+          "name": "Other",
+          "totalSeconds": 17291.973738,
+          "percent": 49.75,
+          "text": "4 hrs 48 mins"
+        },
+        {
+          "name": "Rust",
+          "totalSeconds": 15908.215248,
+          "percent": 45.77,
+          "text": "4 hrs 25 mins"
+        },
+        {
+          "name": "Markdown",
+          "totalSeconds": 1416.356,
+          "percent": 4.07,
+          "text": "23 mins"
+        },
+        {
+          "name": "TypeScript",
+          "totalSeconds": 83.533,
+          "percent": 0.24,
+          "text": "1 min"
+        },
+        {
+          "name": "Diff",
+          "totalSeconds": 60.293,
+          "percent": 0.17,
+          "text": "1 min"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "totalSeconds": 39903.241588,
+      "humanReadable": "11 hrs 5 mins",
+      "ai": {
+        "additions": 2860,
+        "deletions": 135,
+        "humanAdditions": 0,
+        "humanDeletions": 0,
+        "lineChangesTotal": 2995,
+        "humanLineChangesTotal": 0,
+        "aiSharePercent": 100,
+        "humanSharePercent": 0,
+        "agentTotalCost": 0,
+        "inputTokens": 12670416,
+        "outputTokens": 2364633,
+        "promptEventsTotal": 118,
+        "sessions": 94,
+        "agents": []
+      },
+      "languages": [
+        {
+          "name": "Other",
+          "totalSeconds": 27363.188509,
+          "percent": 68.57,
+          "text": "7 hrs 36 mins"
+        },
+        {
+          "name": "Rust",
+          "totalSeconds": 5052.663602,
+          "percent": 12.66,
+          "text": "1 hr 24 mins"
+        },
+        {
+          "name": "Markdown",
+          "totalSeconds": 3850.67,
+          "percent": 9.65,
+          "text": "1 hr 4 mins"
+        },
+        {
+          "name": "TypeScript",
+          "totalSeconds": 984.841,
+          "percent": 2.47,
+          "text": "16 mins"
+        },
+        {
+          "name": "Objective-C",
+          "totalSeconds": 870.52,
+          "percent": 2.18,
+          "text": "14 mins"
+        },
+        {
+          "name": "Swift",
+          "totalSeconds": 739.075541,
+          "percent": 1.85,
+          "text": "12 mins"
+        },
+        {
+          "name": "Python",
+          "totalSeconds": 456.421,
+          "percent": 1.14,
+          "text": "7 mins"
+        },
+        {
+          "name": "C",
+          "totalSeconds": 339.572,
+          "percent": 0.85,
+          "text": "5 mins"
+        },
+        {
+          "name": "HTML",
+          "totalSeconds": 90.561881,
+          "percent": 0.23,
+          "text": "1 min"
+        },
+        {
+          "name": "JavaScript",
+          "totalSeconds": 74.276,
+          "percent": 0.19,
+          "text": "1 min"
+        },
+        {
+          "name": "Diff",
+          "totalSeconds": 53.972055,
+          "percent": 0.14,
+          "text": "53 secs"
+        },
+        {
+          "name": "Bash",
+          "totalSeconds": 17.601,
+          "percent": 0.04,
+          "text": "17 secs"
+        },
+        {
+          "name": "CSS",
+          "totalSeconds": 9.879,
+          "percent": 0.02,
+          "text": "9 secs"
+        },
+        {
+          "name": "Roff",
+          "totalSeconds": 0,
+          "percent": 0,
+          "text": "0 secs"
+        }
+      ]
+    }
+  ]
+}
