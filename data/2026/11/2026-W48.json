@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T06:17:15.859Z",
+  "generatedAt": "2026-12-29T06:25:00.923Z",
   "week": {
     "id": "2026-W48",
     "start": "2026-11-23",
@@ -179,12 +179,43 @@
     "humanLineChangesTotal": 87,
     "aiSharePercent": 99.7,
     "humanSharePercent": 0.3,
-    "agentTotalCost": 0,
+    "agentTotalCost": 745.0118409999999,
     "inputTokens": 21015048,
     "outputTokens": 4188127,
     "promptEventsTotal": 704,
     "sessions": 309,
-    "agents": []
+    "agents": [
+      {
+        "name": "GPT",
+        "lines": 23806,
+        "cost": 652.088798
+      },
+      {
+        "name": "Opus",
+        "lines": 5350,
+        "cost": 67.54726500000001
+      },
+      {
+        "name": "GLM",
+        "lines": 182,
+        "cost": 20.327499
+      },
+      {
+        "name": "Gemini",
+        "lines": 0,
+        "cost": 4.351248
+      },
+      {
+        "name": "Sonnet",
+        "lines": 0,
+        "cost": 0.697031
+      },
+      {
+        "name": "Cursor",
+        "lines": 0,
+        "cost": 0
+      }
+    ]
   },
   "days": [
     {
@@ -200,12 +231,38 @@
         "humanLineChangesTotal": 0,
         "aiSharePercent": 100,
         "humanSharePercent": 0,
-        "agentTotalCost": 0,
+        "agentTotalCost": 369.893511,
         "inputTokens": 5897346,
         "outputTokens": 1110490,
         "promptEventsTotal": 205,
         "sessions": 100,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 14057,
+            "cost": 366.216632
+          },
+          {
+            "name": "GLM",
+            "lines": 0,
+            "cost": 2.457474
+          },
+          {
+            "name": "Gemini",
+            "lines": 0,
+            "cost": 0.791605
+          },
+          {
+            "name": "Sonnet",
+            "lines": 0,
+            "cost": 0.4278
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -355,12 +412,43 @@
         "humanLineChangesTotal": 66,
         "aiSharePercent": 97.3,
         "humanSharePercent": 2.7,
-        "agentTotalCost": 0,
+        "agentTotalCost": 123.82990600000001,
         "inputTokens": 2867421,
         "outputTokens": 383928,
         "promptEventsTotal": 129,
         "sessions": 51,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 2223,
+            "cost": 104.999751
+          },
+          {
+            "name": "GLM",
+            "lines": 182,
+            "cost": 17.870025
+          },
+          {
+            "name": "Gemini",
+            "lines": 0,
+            "cost": 0.448335
+          },
+          {
+            "name": "Sonnet",
+            "lines": 0,
+            "cost": 0.269231
+          },
+          {
+            "name": "Opus",
+            "lines": 0,
+            "cost": 0.242564
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -444,12 +532,33 @@
         "humanLineChangesTotal": 15,
         "aiSharePercent": 98.3,
         "humanSharePercent": 1.7,
-        "agentTotalCost": 0,
+        "agentTotalCost": 71.366247,
         "inputTokens": 3231670,
         "outputTokens": 508096,
         "promptEventsTotal": 153,
         "sessions": 47,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 669,
+            "cost": 67.759636
+          },
+          {
+            "name": "Opus",
+            "lines": 188,
+            "cost": 2.677801
+          },
+          {
+            "name": "Gemini",
+            "lines": 0,
+            "cost": 0.92881
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -515,12 +624,33 @@
         "humanLineChangesTotal": 6,
         "aiSharePercent": 99.5,
         "humanSharePercent": 0.5,
-        "agentTotalCost": 0,
+        "agentTotalCost": 61.790973,
         "inputTokens": 3228406,
         "outputTokens": 484757,
         "promptEventsTotal": 79,
         "sessions": 21,
-        "agents": []
+        "agents": [
+          {
+            "name": "Opus",
+            "lines": 903,
+            "cost": 7.355201
+          },
+          {
+            "name": "GPT",
+            "lines": 313,
+            "cost": 54.380272
+          },
+          {
+            "name": "Gemini",
+            "lines": 0,
+            "cost": 0.0555
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -610,12 +740,33 @@
         "humanLineChangesTotal": 0,
         "aiSharePercent": 100,
         "humanSharePercent": 0,
-        "agentTotalCost": 0,
+        "agentTotalCost": 61.153918999999995,
         "inputTokens": 3863727,
         "outputTokens": 1022032,
         "promptEventsTotal": 120,
         "sessions": 65,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 3855,
+            "cost": 27.361852
+          },
+          {
+            "name": "Opus",
+            "lines": 1655,
+            "cost": 33.156361
+          },
+          {
+            "name": "Gemini",
+            "lines": 0,
+            "cost": 0.635706
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -723,12 +874,33 @@
         "humanLineChangesTotal": 0,
         "aiSharePercent": 100,
         "humanSharePercent": 0,
-        "agentTotalCost": 0,
+        "agentTotalCost": 51.455471,
         "inputTokens": 1473123,
         "outputTokens": 662844,
         "promptEventsTotal": 18,
         "sessions": 22,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 2689,
+            "cost": 26.954021
+          },
+          {
+            "name": "Opus",
+            "lines": 2604,
+            "cost": 23.010158
+          },
+          {
+            "name": "Gemini",
+            "lines": 0,
+            "cost": 1.491292
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -787,13 +959,24 @@
         "lineChangesTotal": 0,
         "humanLineChangesTotal": 0,
         "aiSharePercent": 0,
-        "humanSharePercent": 100,
-        "agentTotalCost": 0,
+        "humanSharePercent": 0,
+        "agentTotalCost": 5.521814,
         "inputTokens": 453355,
         "outputTokens": 15980,
         "promptEventsTotal": 0,
         "sessions": 3,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 0,
+            "cost": 4.416634
+          },
+          {
+            "name": "Opus",
+            "lines": 0,
+            "cost": 1.10518
+          }
+        ]
       },
       "languages": [
         {

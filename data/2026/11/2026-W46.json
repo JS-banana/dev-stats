@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T06:17:15.859Z",
+  "generatedAt": "2026-12-29T06:25:00.923Z",
   "week": {
     "id": "2026-W46",
     "start": "2026-11-09",
@@ -155,12 +155,38 @@
     "humanLineChangesTotal": 140,
     "aiSharePercent": 99.4,
     "humanSharePercent": 0.6,
-    "agentTotalCost": 0,
+    "agentTotalCost": 1999.8935640000002,
     "inputTokens": 34323111,
     "outputTokens": 5502760,
     "promptEventsTotal": 614,
     "sessions": 380,
-    "agents": []
+    "agents": [
+      {
+        "name": "GPT",
+        "lines": 22967,
+        "cost": 1963.348396
+      },
+      {
+        "name": "Cursor",
+        "lines": 191,
+        "cost": 7.632732
+      },
+      {
+        "name": "GLM",
+        "lines": 13,
+        "cost": 28.896708
+      },
+      {
+        "name": "Codex-Vscode",
+        "lines": 0,
+        "cost": 0
+      },
+      {
+        "name": "Gemini",
+        "lines": 0,
+        "cost": 0.015728
+      }
+    ]
   },
   "days": [
     {
@@ -176,12 +202,23 @@
         "humanLineChangesTotal": 8,
         "aiSharePercent": 99.5,
         "humanSharePercent": 0.5,
-        "agentTotalCost": 0,
+        "agentTotalCost": 553.776221,
         "inputTokens": 9482052,
         "outputTokens": 1050139,
         "promptEventsTotal": 159,
         "sessions": 81,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 1596,
+            "cost": 553.776221
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -235,12 +272,33 @@
         "humanLineChangesTotal": 39,
         "aiSharePercent": 97.5,
         "humanSharePercent": 2.5,
-        "agentTotalCost": 0,
+        "agentTotalCost": 97.132154,
         "inputTokens": 2862612,
         "outputTokens": 481856,
         "promptEventsTotal": 73,
         "sessions": 41,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 1544,
+            "cost": 84.901421
+          },
+          {
+            "name": "GLM",
+            "lines": 0,
+            "cost": 12.230733
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          },
+          {
+            "name": "Codex-Vscode",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -306,12 +364,28 @@
         "humanLineChangesTotal": 17,
         "aiSharePercent": 99.3,
         "humanSharePercent": 0.7,
-        "agentTotalCost": 0,
+        "agentTotalCost": 133.559024,
         "inputTokens": 2539001,
         "outputTokens": 513123,
         "promptEventsTotal": 50,
         "sessions": 38,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 2589,
+            "cost": 133.543296
+          },
+          {
+            "name": "Gemini",
+            "lines": 0,
+            "cost": 0.015728
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -389,12 +463,28 @@
         "humanLineChangesTotal": 71,
         "aiSharePercent": 98.3,
         "humanSharePercent": 1.7,
-        "agentTotalCost": 0,
+        "agentTotalCost": 257.27340000000004,
         "inputTokens": 3767068,
         "outputTokens": 674913,
         "promptEventsTotal": 109,
         "sessions": 68,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 3997,
+            "cost": 241.403442
+          },
+          {
+            "name": "GLM",
+            "lines": 0,
+            "cost": 15.869958
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -526,12 +616,28 @@
         "humanLineChangesTotal": 4,
         "aiSharePercent": 100,
         "humanSharePercent": 0,
-        "agentTotalCost": 0,
+        "agentTotalCost": 427.905988,
         "inputTokens": 6726353,
         "outputTokens": 1215897,
         "promptEventsTotal": 128,
         "sessions": 90,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 8021,
+            "cost": 420.273256
+          },
+          {
+            "name": "Cursor",
+            "lines": 191,
+            "cost": 7.632732
+          },
+          {
+            "name": "GLM",
+            "lines": 13,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -633,12 +739,28 @@
         "humanLineChangesTotal": 1,
         "aiSharePercent": 100,
         "humanSharePercent": 0,
-        "agentTotalCost": 0,
+        "agentTotalCost": 489.928308,
         "inputTokens": 7423861,
         "outputTokens": 1263850,
         "promptEventsTotal": 68,
         "sessions": 53,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 4966,
+            "cost": 489.132291
+          },
+          {
+            "name": "GLM",
+            "lines": 0,
+            "cost": 0.796017
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -716,12 +838,23 @@
         "humanLineChangesTotal": 0,
         "aiSharePercent": 100,
         "humanSharePercent": 0,
-        "agentTotalCost": 0,
+        "agentTotalCost": 40.318469,
         "inputTokens": 1522164,
         "outputTokens": 302982,
         "promptEventsTotal": 27,
         "sessions": 9,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 254,
+            "cost": 40.318469
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {

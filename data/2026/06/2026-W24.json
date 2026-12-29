@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T06:17:15.859Z",
+  "generatedAt": "2026-12-29T06:25:00.923Z",
   "week": {
     "id": "2026-W24",
     "start": "2026-06-08",
@@ -149,12 +149,53 @@
     "humanLineChangesTotal": 1583,
     "aiSharePercent": 93.9,
     "humanSharePercent": 6.1,
-    "agentTotalCost": 0,
+    "agentTotalCost": 10171.012238000001,
     "inputTokens": 1055977292,
     "outputTokens": 2977105,
     "promptEventsTotal": 437,
     "sessions": 100,
-    "agents": []
+    "agents": [
+      {
+        "name": "GPT",
+        "lines": 19353,
+        "cost": 1386.721495
+      },
+      {
+        "name": "Claude",
+        "lines": 4862,
+        "cost": 8083.13206
+      },
+      {
+        "name": "Codex-Vscode",
+        "lines": 0,
+        "cost": 1.880217
+      },
+      {
+        "name": "Codex-Cli",
+        "lines": 0,
+        "cost": 0.60165
+      },
+      {
+        "name": "Mozilla",
+        "lines": 0,
+        "cost": 0
+      },
+      {
+        "name": "Hermes",
+        "lines": 0,
+        "cost": 0
+      },
+      {
+        "name": "GLM",
+        "lines": 0,
+        "cost": 372.696771
+      },
+      {
+        "name": "ZCode",
+        "lines": 0,
+        "cost": 325.980045
+      }
+    ]
   },
   "days": [
     {
@@ -170,12 +211,28 @@
         "humanLineChangesTotal": 109,
         "aiSharePercent": 97.8,
         "humanSharePercent": 2.2,
-        "agentTotalCost": 0,
+        "agentTotalCost": 376.96437199999997,
         "inputTokens": 36158201,
         "outputTokens": 293226,
         "promptEventsTotal": 53,
         "sessions": 7,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 3725,
+            "cost": 194.178516
+          },
+          {
+            "name": "Claude",
+            "lines": 1168,
+            "cost": 182.24729
+          },
+          {
+            "name": "Codex-Vscode",
+            "lines": 0,
+            "cost": 0.538566
+          }
+        ]
       },
       "languages": [
         {
@@ -265,12 +322,38 @@
         "humanLineChangesTotal": 336,
         "aiSharePercent": 91.2,
         "humanSharePercent": 8.8,
-        "agentTotalCost": 0,
+        "agentTotalCost": 274.471076,
         "inputTokens": 27012614,
         "outputTokens": 160201,
         "promptEventsTotal": 74,
         "sessions": 8,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 3145,
+            "cost": 122.740696
+          },
+          {
+            "name": "Claude",
+            "lines": 355,
+            "cost": 151.34878
+          },
+          {
+            "name": "Codex-Cli",
+            "lines": 0,
+            "cost": 0.2796
+          },
+          {
+            "name": "Codex-Vscode",
+            "lines": 0,
+            "cost": 0.102
+          },
+          {
+            "name": "Mozilla",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -354,12 +437,38 @@
         "humanLineChangesTotal": 329,
         "aiSharePercent": 94.2,
         "humanSharePercent": 5.8,
-        "agentTotalCost": 0,
+        "agentTotalCost": 219.84187099999997,
         "inputTokens": 21087498,
         "outputTokens": 228747,
         "promptEventsTotal": 63,
         "sessions": 16,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 3126,
+            "cost": 130.493285
+          },
+          {
+            "name": "Claude",
+            "lines": 2253,
+            "cost": 88.78746
+          },
+          {
+            "name": "Codex-Cli",
+            "lines": 0,
+            "cost": 0.32205
+          },
+          {
+            "name": "Codex-Vscode",
+            "lines": 0,
+            "cost": 0.239076
+          },
+          {
+            "name": "Hermes",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -467,12 +576,28 @@
         "humanLineChangesTotal": 106,
         "aiSharePercent": 98.4,
         "humanSharePercent": 1.6,
-        "agentTotalCost": 0,
+        "agentTotalCost": 8346.484487,
         "inputTokens": 830773517,
         "outputTokens": 1509270,
         "promptEventsTotal": 163,
         "sessions": 45,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 5667,
+            "cost": 735.509143
+          },
+          {
+            "name": "Claude",
+            "lines": 928,
+            "cost": 7610.64553
+          },
+          {
+            "name": "Codex-Vscode",
+            "lines": 0,
+            "cost": 0.329814
+          }
+        ]
       },
       "languages": [
         {
@@ -562,12 +687,28 @@
         "humanLineChangesTotal": 484,
         "aiSharePercent": 88.7,
         "humanSharePercent": 11.3,
-        "agentTotalCost": 0,
+        "agentTotalCost": 240.101436,
         "inputTokens": 23343967,
         "outputTokens": 299374,
         "promptEventsTotal": 78,
         "sessions": 15,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 3690,
+            "cost": 203.799855
+          },
+          {
+            "name": "Claude",
+            "lines": 121,
+            "cost": 35.63082
+          },
+          {
+            "name": "Codex-Vscode",
+            "lines": 0,
+            "cost": 0.670761
+          }
+        ]
       },
       "languages": [
         {
@@ -662,13 +803,19 @@
         "lineChangesTotal": 0,
         "humanLineChangesTotal": 0,
         "aiSharePercent": 0,
-        "humanSharePercent": 100,
-        "agentTotalCost": 0,
+        "humanSharePercent": 0,
+        "agentTotalCost": 2.22051,
         "inputTokens": 217356,
         "outputTokens": 939,
         "promptEventsTotal": 1,
         "sessions": 1,
-        "agents": []
+        "agents": [
+          {
+            "name": "Claude",
+            "lines": 0,
+            "cost": 2.22051
+          }
+        ]
       },
       "languages": [
         {
@@ -704,12 +851,28 @@
         "humanLineChangesTotal": 219,
         "aiSharePercent": 14.5,
         "humanSharePercent": 85.5,
-        "agentTotalCost": 0,
+        "agentTotalCost": 710.928486,
         "inputTokens": 117384139,
         "outputTokens": 485348,
         "promptEventsTotal": 5,
         "sessions": 8,
-        "agents": []
+        "agents": [
+          {
+            "name": "Claude",
+            "lines": 37,
+            "cost": 12.25167
+          },
+          {
+            "name": "GLM",
+            "lines": 0,
+            "cost": 372.696771
+          },
+          {
+            "name": "ZCode",
+            "lines": 0,
+            "cost": 325.980045
+          }
+        ]
       },
       "languages": [
         {

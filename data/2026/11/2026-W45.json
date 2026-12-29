@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T06:17:15.859Z",
+  "generatedAt": "2026-12-29T06:25:00.923Z",
   "week": {
     "id": "2026-W45",
     "start": "2026-11-02",
@@ -131,12 +131,38 @@
     "humanLineChangesTotal": 444,
     "aiSharePercent": 97.6,
     "humanSharePercent": 2.4,
-    "agentTotalCost": 0,
+    "agentTotalCost": 1441.3151350000003,
     "inputTokens": 28583340,
     "outputTokens": 5593427,
     "promptEventsTotal": 383,
     "sessions": 221,
-    "agents": []
+    "agents": [
+      {
+        "name": "GPT",
+        "lines": 18054,
+        "cost": 1383.0244670000002
+      },
+      {
+        "name": "GLM",
+        "lines": 389,
+        "cost": 57.679103999999995
+      },
+      {
+        "name": "Cursor",
+        "lines": 0,
+        "cost": 0.611564
+      },
+      {
+        "name": "Gemini",
+        "lines": 0,
+        "cost": 0
+      },
+      {
+        "name": "Mozilla",
+        "lines": 0,
+        "cost": 0
+      }
+    ]
   },
   "days": [
     {
@@ -152,12 +178,28 @@
         "humanLineChangesTotal": 32,
         "aiSharePercent": 99.4,
         "humanSharePercent": 0.6,
-        "agentTotalCost": 0,
+        "agentTotalCost": 173.692633,
         "inputTokens": 6718274,
         "outputTokens": 1343290,
         "promptEventsTotal": 82,
         "sessions": 48,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 5339,
+            "cost": 149.639638
+          },
+          {
+            "name": "GLM",
+            "lines": 25,
+            "cost": 24.052995
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -217,12 +259,28 @@
         "humanLineChangesTotal": 177,
         "aiSharePercent": 96.9,
         "humanSharePercent": 3.1,
-        "agentTotalCost": 0,
+        "agentTotalCost": 276.337573,
         "inputTokens": 8316060,
         "outputTokens": 1630272,
         "promptEventsTotal": 96,
         "sessions": 48,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 5571,
+            "cost": 248.585996
+          },
+          {
+            "name": "GLM",
+            "lines": 14,
+            "cost": 27.140013
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0.611564
+          }
+        ]
       },
       "languages": [
         {
@@ -312,12 +370,28 @@
         "humanLineChangesTotal": 185,
         "aiSharePercent": 94.7,
         "humanSharePercent": 5.3,
-        "agentTotalCost": 0,
+        "agentTotalCost": 434.561552,
         "inputTokens": 5029230,
         "outputTokens": 1263298,
         "promptEventsTotal": 79,
         "sessions": 33,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 3335,
+            "cost": 434.561552
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          },
+          {
+            "name": "Gemini",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -395,12 +469,23 @@
         "humanLineChangesTotal": 4,
         "aiSharePercent": 99.8,
         "humanSharePercent": 0.2,
-        "agentTotalCost": 0,
+        "agentTotalCost": 216.7696,
         "inputTokens": 2958863,
         "outputTokens": 580880,
         "promptEventsTotal": 45,
         "sessions": 28,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 2153,
+            "cost": 216.7696
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -460,12 +545,28 @@
         "humanLineChangesTotal": 46,
         "aiSharePercent": 97.5,
         "humanSharePercent": 2.5,
-        "agentTotalCost": 0,
+        "agentTotalCost": 327.297911,
         "inputTokens": 5419561,
         "outputTokens": 756106,
         "promptEventsTotal": 79,
         "sessions": 58,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 1464,
+            "cost": 320.811815
+          },
+          {
+            "name": "GLM",
+            "lines": 350,
+            "cost": 6.486096
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -543,12 +644,28 @@
         "humanLineChangesTotal": 0,
         "aiSharePercent": 100,
         "humanSharePercent": 0,
-        "agentTotalCost": 0,
+        "agentTotalCost": 12.655866,
         "inputTokens": 141352,
         "outputTokens": 19581,
         "promptEventsTotal": 2,
         "sessions": 6,
-        "agents": []
+        "agents": [
+          {
+            "name": "GPT",
+            "lines": 192,
+            "cost": 12.655866
+          },
+          {
+            "name": "Cursor",
+            "lines": 0,
+            "cost": 0
+          },
+          {
+            "name": "Mozilla",
+            "lines": 0,
+            "cost": 0
+          }
+        ]
       },
       "languages": [
         {
@@ -583,7 +700,7 @@
         "lineChangesTotal": 0,
         "humanLineChangesTotal": 0,
         "aiSharePercent": 0,
-        "humanSharePercent": 100,
+        "humanSharePercent": 0,
         "agentTotalCost": 0,
         "inputTokens": 0,
         "outputTokens": 0,
