@@ -25,16 +25,18 @@ export function archiveFile(root: string, week: WeeklyArchive["week"]) {
 export function assertNoLoss(saved: WeeklyArchive, next: WeeklyArchive) {
   for (const old of saved.days) {
     const day = next.days.find((item) => item.date === old.date);
-    if (
-      (day?.totalSeconds ?? 0) < old.totalSeconds ||
-      (day?.ai.inputTokens ?? 0) < old.ai.inputTokens ||
-      (day?.ai.outputTokens ?? 0) < old.ai.outputTokens ||
-      (day?.ai.lineChangesTotal ?? 0) < old.ai.lineChangesTotal ||
-      (day?.ai.agentTotalCost ?? 0) < old.ai.agentTotalCost ||
-      (old.languages.length > 0 && !day?.languages.length)
-    ) {
-      throw new Error("Activity decreased on " + old.date);
-    }
+    const losses: string[] = [];
+    if ((day?.totalSeconds ?? 0) < old.totalSeconds) losses.push("seconds");
+    if ((day?.ai.inputTokens ?? 0) < old.ai.inputTokens) losses.push("input tokens");
+    if ((day?.ai.outputTokens ?? 0) < old.ai.outputTokens) losses.push("output tokens");
+    if ((day?.ai.lineChangesTotal ?? 0) < old.ai.lineChangesTotal) losses.push("AI lines");
+    if ((day?.ai.humanLineChangesTotal ?? 0) < old.ai.humanLineChangesTotal)
+      losses.push("human lines");
+    if ((day?.ai.promptEventsTotal ?? 0) < old.ai.promptEventsTotal) losses.push("prompts");
+    if ((day?.ai.agentTotalCost ?? 0) < old.ai.agentTotalCost) losses.push("estimated cost");
+    if (old.languages.length > 0 && !day?.languages.length) losses.push("languages");
+    if (losses.length)
+      throw new Error("Activity decreased on " + old.date + " (" + losses.join(", ") + ")");
   }
 }
 

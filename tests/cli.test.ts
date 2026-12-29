@@ -71,3 +71,27 @@ describe("runCli", () => {
     ]);
   });
 });
+
+it("does not replace live JSON or cards with a lower reading", async () => {
+  const root = await mkdtemp(join(tmpdir(), "dev-stats-"));
+  const args = ["--root", root, "--now", "2026-12-28T06:00:00Z"];
+  const deps = (seconds: number) => ({
+    env: { WAKATIME_API_KEY: "test" },
+    fetch: async () =>
+      Response.json({
+        data: [
+          {
+            range: { date: "2026-12-28" },
+            grand_total: { total_seconds: seconds },
+            languages: [{ name: "TypeScript", total_seconds: seconds }],
+          },
+        ],
+      }),
+  });
+  const result = await runCli(args, deps(240));
+  const json = await readFile(result.archivePath, "utf8");
+  const svg = await readFile(result.cards.languagePath, "utf8");
+  await expect(runCli(args, deps(0))).rejects.toThrow("Activity decreased");
+  expect(await readFile(result.archivePath, "utf8")).toBe(json);
+  expect(await readFile(result.cards.languagePath, "utf8")).toBe(svg);
+});

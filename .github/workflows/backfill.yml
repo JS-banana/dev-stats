@@ -43,11 +43,11 @@ jobs:
         env:
           FROM: ${{ inputs.from || '2026-05-25' }}
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-        run: npm run backfill -- --from "$FROM" --finalize
+        run: npm run backfill -- --from "$FROM" --refresh
       - name: Commit complete weeks only
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "data: close provisional weeks using verified end-of-week activity"
+          commit_message: "data: reconcile model estimates and closed weeks with WakaTime"
           file_pattern: "data/**/*.json"
       - name: Report incomplete recovery
         if: steps.recover.outcome == 'failure'

@@ -27,6 +27,8 @@ export interface WakaTimeStatsData {
   human_additions?: number;
   human_deletions?: number;
   ai_line_changes_total?: number;
+  ai_model_total_cost?: number;
+  ai_model_breakdown?: WakaTimeAiAgent[];
   ai_agent_total_cost?: number;
   ai_input_tokens?: number;
   ai_output_tokens?: number;

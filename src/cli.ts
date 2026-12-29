@@ -1,8 +1,14 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { writeArchiveArtifacts, type ArchiveWriteResult } from "./archive/write.js";
+import {
+  archiveFile,
+  assertNoLoss,
+  writeArchiveArtifacts,
+  type ArchiveWriteResult,
+} from "./archive/write.js";
 import { calendarDate, getIsoWeekWindow } from "./date/week.js";
 import { WakaTimeClient } from "./wakatime/client.js";
 import { checkedDays } from "./wakatime/validate.js";
@@ -98,6 +104,11 @@ export async function runCli(
     week: getIsoWeekWindow(new Date(calendarDate(options.now, options.timezone))),
     generatedAt: options.now.toISOString(),
   });
+  const path = archiveFile(options.root, archive.week);
+  if (!options.fixture && existsSync(path)) {
+    const previous: WeeklyArchive = JSON.parse(await readFile(path, "utf8"));
+    assertNoLoss(previous, archive);
+  }
   const result = await writeArchiveArtifacts(options.root, archive);
   return { ...result, week: archive.week };
 }

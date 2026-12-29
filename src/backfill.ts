@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { parseArgs } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 
 import { archiveFile, assertNoLoss, writeWeek } from "./archive/write.js";
 import { calendarDate, getIsoWeekWindow, shiftDate } from "./date/week.js";
@@ -19,6 +19,7 @@ interface BackfillOptions {
   fetch?: typeof fetch;
   file?: string;
   finalize?: boolean;
+  refresh?: boolean;
 }
 
 async function readDays(file: string): Promise<WakaTimeSummaryDay[]> {
@@ -41,6 +42,7 @@ export async function backfill({
   fetch,
   file,
   finalize = false,
+  refresh = false,
 }: BackfillOptions) {
   if (
     !/^\d{4}-\d{2}-\d{2}$/.test(from) ||
@@ -60,14 +62,15 @@ export async function backfill({
     const week = getIsoWeekWindow(new Date(monday));
     const path = archiveFile(root, week);
     const exists = existsSync(path);
-    if (exists && !finalize) continue;
+    if (exists && !finalize && !refresh) continue;
     try {
       const saved: WeeklyArchive | undefined = exists
         ? JSON.parse(await readFile(path, "utf8"))
         : undefined;
       // Everything before the last sync day is settled. Refresh its partial
       // day and the remainder, including Sunday night, after the week ends.
-      const start = saved ? calendarDate(new Date(saved.generatedAt), timezone) : monday;
+      const savedDate = saved && calendarDate(new Date(saved.generatedAt), timezone);
+      const start = !refresh && savedDate ? savedDate : monday;
       if (start > week.end) continue;
       const prefix = saved?.days.filter((day) => day.date < start) ?? [];
       if (
@@ -86,7 +89,15 @@ export async function backfill({
       const options = { week, generatedAt: now.toISOString() };
       const tail = normalizeWakaTimeWeek({ summaries: { data: days } }, options);
       const archive = aggregateDays([...prefix, ...tail.days], options);
-      if (saved) assertNoLoss(saved, archive);
+      if (saved) {
+        assertNoLoss(saved, archive);
+        if (
+          savedDate &&
+          savedDate > week.end &&
+          isDeepStrictEqual({ ...archive, generatedAt: saved.generatedAt }, saved)
+        )
+          continue;
+      }
       await writeWeek(root, archive, !saved);
       console.log((saved ? "Finalized " : "Recovered ") + week.id);
     } catch (error) {
@@ -115,7 +126,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     options: {
       from: { type: "string" },
       previous: { type: "boolean" },
-      finalize: { type: "boolean" },
+      refresh: { type: "boolean" },
       timezone: { type: "string" },
       file: { type: "string" },
       root: { type: "string" },
@@ -127,15 +138,15 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     now: new Date(),
     token: process.env.WAKATIME_API_KEY,
   };
-  if (values.previous && (values.from || values.file))
-    throw new Error("--previous cannot be combined with --file or --from");
+  if (values.previous && (values.from || values.file || values.refresh))
+    throw new Error("--previous cannot be combined with --file, --refresh or --from");
   const run = values.previous
     ? finalizePrevious(options)
     : backfill({
         ...options,
         from: values.from ?? "",
         file: values.file,
-        finalize: values.finalize,
+        refresh: values.refresh,
       });
   run.catch((e: unknown) => {
     console.error(

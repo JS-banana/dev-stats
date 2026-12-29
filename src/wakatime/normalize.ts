@@ -62,12 +62,12 @@ function normalizeAi(data: WakaTimeStatsData | undefined): NormalizedAiTotals {
     humanLineChangesTotal,
     aiSharePercent: Number(aiSharePercent.toFixed(1)),
     humanSharePercent: allLineChanges > 0 ? Number((100 - aiSharePercent).toFixed(1)) : 0,
-    agentTotalCost: numberValue(data?.ai_agent_total_cost),
+    agentTotalCost: numberValue(data?.ai_model_total_cost ?? data?.ai_agent_total_cost),
     inputTokens: numberValue(data?.ai_input_tokens),
     outputTokens: numberValue(data?.ai_output_tokens),
     promptEventsTotal: numberValue(data?.ai_prompt_events_total),
     sessions: numberValue(data?.ai_sessions),
-    agents: (data?.ai_agent_breakdown ?? []).map(normalizeAgent),
+    agents: (data?.ai_model_breakdown ?? data?.ai_agent_breakdown ?? []).map(normalizeAgent),
   };
 }
 

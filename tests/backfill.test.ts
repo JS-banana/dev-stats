@@ -162,3 +162,32 @@ it("only revisits provisional archives on request and blocks a daily regression"
   await expect(backfill(options)).rejects.toThrow(/2026-W53/);
   expect(await readFile(path(root), "utf8")).toBe(before);
 });
+
+it("refreshes complete weeks only when explicitly requested, without timestamp-only churn", async () => {
+  const root = await makeRoot();
+  const options = {
+    root,
+    from,
+    now,
+    token: "mock",
+    fetch: async () => Response.json({ data: week() }),
+  };
+  await backfill(options);
+  const refreshed = {
+    ...options,
+    now: new Date("2027-01-06T00:00:00Z"),
+    refresh: true,
+    fetch: async () =>
+      Response.json({
+        data: week().map((day) => ({
+          ...day,
+          grand_total: { ...day.grand_total, ai_model_total_cost: 3 },
+        })),
+      }),
+  };
+  await backfill(refreshed);
+  const updated = await readFile(path(root), "utf8");
+  expect(JSON.parse(updated).ai.agentTotalCost).toBe(21);
+  await backfill({ ...refreshed, now: new Date("2027-01-07T00:00:00Z") });
+  expect(await readFile(path(root), "utf8")).toBe(updated);
+});
