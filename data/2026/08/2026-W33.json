@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-16T02:34:59.219Z",
+  "generatedAt": "2026-12-29T06:21:51.784Z",
   "week": {
     "id": "2026-W33",
     "start": "2026-08-10",
     "end": "2026-08-16"
   },
   "totals": {
-    "totalSeconds": 109663.011594,
-    "humanReadable": "30 hrs 28 mins",
-    "dailyAverageSeconds": 15666.144513428571,
-    "humanReadableDailyAverage": "4 hrs 21 mins"
+    "totalSeconds": 122912.923346,
+    "humanReadable": "34 hrs 9 mins",
+    "dailyAverageSeconds": 17558.989049428572,
+    "humanReadableDailyAverage": "4 hrs 53 mins"
   },
   "languages": [
     {
       "name": "Markdown",
-      "totalSeconds": 43200.01717,
-      "percent": 39.4,
-      "text": "12 hrs"
+      "totalSeconds": 53604.91417,
+      "percent": 43.6,
+      "text": "14 hrs 53 mins"
     },
     {
       "name": "TypeScript",
-      "totalSeconds": 36460.804453,
-      "percent": 33.2,
-      "text": "10 hrs 8 mins"
+      "totalSeconds": 37864.651898,
+      "percent": 30.8,
+      "text": "10 hrs 31 mins"
     },
     {
       "name": "Other",
-      "totalSeconds": 16209.013342,
-      "percent": 14.8,
-      "text": "4 hrs 30 mins"
+      "totalSeconds": 17078.441649,
+      "percent": 13.9,
+      "text": "4 hrs 45 mins"
     },
     {
       "name": "JSON",
-      "totalSeconds": 5519.62386,
-      "percent": 5,
-      "text": "1 hr 32 mins"
+      "totalSeconds": 5824.37086,
+      "percent": 4.7,
+      "text": "1 hr 37 mins"
     },
     {
       "name": "TOML",
       "totalSeconds": 3062.506769,
-      "percent": 2.8,
+      "percent": 2.5,
       "text": "51 mins"
     },
     {
       "name": "Image (png)",
       "totalSeconds": 1789.9060000000002,
-      "percent": 1.6,
+      "percent": 1.5,
       "text": "30 mins"
     },
     {
       "name": "Less",
       "totalSeconds": 748.053,
-      "percent": 0.7,
+      "percent": 0.6,
       "text": "12 mins"
     },
     {
       "name": "CSS",
       "totalSeconds": 731.011,
-      "percent": 0.7,
+      "percent": 0.6,
       "text": "12 mins"
     },
     {
       "name": "HTML",
       "totalSeconds": 664.105,
-      "percent": 0.6,
+      "percent": 0.5,
       "text": "11 mins"
     },
     {
       "name": "YAML",
       "totalSeconds": 285.067,
-      "percent": 0.3,
+      "percent": 0.2,
       "text": "5 mins"
     },
     {
@@ -78,6 +78,12 @@
       "totalSeconds": 272.248,
       "percent": 0.2,
       "text": "5 mins"
+    },
+    {
+      "name": "Python",
+      "totalSeconds": 266.992,
+      "percent": 0.2,
+      "text": "4 mins"
     },
     {
       "name": "JavaScript",
@@ -111,19 +117,19 @@
     }
   ],
   "ai": {
-    "additions": 18599,
+    "additions": 18609,
     "deletions": 657,
-    "humanAdditions": 480,
-    "humanDeletions": 789,
-    "lineChangesTotal": 19256,
-    "humanLineChangesTotal": 1269,
-    "aiSharePercent": 93.8,
-    "humanSharePercent": 6.2,
+    "humanAdditions": 616,
+    "humanDeletions": 821,
+    "lineChangesTotal": 19266,
+    "humanLineChangesTotal": 1437,
+    "aiSharePercent": 93.1,
+    "humanSharePercent": 6.9,
     "agentTotalCost": 0,
-    "inputTokens": 28779213,
-    "outputTokens": 7551529,
-    "promptEventsTotal": 698,
-    "sessions": 233,
+    "inputTokens": 29863635,
+    "outputTokens": 7720806,
+    "promptEventsTotal": 739,
+    "sessions": 253,
     "agents": []
   },
   "days": [
@@ -507,48 +513,54 @@
     },
     {
       "date": "2026-08-16",
-      "totalSeconds": 614.971702,
-      "humanReadable": "10 mins",
+      "totalSeconds": 13864.883454,
+      "humanReadable": "3 hrs 51 mins",
       "ai": {
-        "additions": 0,
+        "additions": 10,
         "deletions": 0,
-        "humanAdditions": 0,
-        "humanDeletions": 0,
-        "lineChangesTotal": 0,
-        "humanLineChangesTotal": 0,
-        "aiSharePercent": 0,
-        "humanSharePercent": 100,
+        "humanAdditions": 136,
+        "humanDeletions": 32,
+        "lineChangesTotal": 10,
+        "humanLineChangesTotal": 168,
+        "aiSharePercent": 5.6,
+        "humanSharePercent": 94.4,
         "agentTotalCost": 0,
-        "inputTokens": 9084,
-        "outputTokens": 4559,
-        "promptEventsTotal": 2,
-        "sessions": 1,
+        "inputTokens": 1093506,
+        "outputTokens": 173836,
+        "promptEventsTotal": 43,
+        "sessions": 21,
         "agents": []
       },
       "languages": [
         {
-          "name": "Other",
-          "totalSeconds": 239.971702,
-          "percent": 39.02,
-          "text": "3 mins"
+          "name": "Markdown",
+          "totalSeconds": 10419.996,
+          "percent": 75.15,
+          "text": "2 hrs 53 mins"
         },
         {
           "name": "TypeScript",
-          "totalSeconds": 195.969,
-          "percent": 31.87,
-          "text": "3 mins"
+          "totalSeconds": 1599.816445,
+          "percent": 11.54,
+          "text": "26 mins"
+        },
+        {
+          "name": "Other",
+          "totalSeconds": 1109.400009,
+          "percent": 8,
+          "text": "18 mins"
         },
         {
           "name": "JSON",
-          "totalSeconds": 163.932,
-          "percent": 26.66,
-          "text": "2 mins"
+          "totalSeconds": 468.679,
+          "percent": 3.38,
+          "text": "7 mins"
         },
         {
-          "name": "Markdown",
-          "totalSeconds": 15.099,
-          "percent": 2.46,
-          "text": "15 secs"
+          "name": "Python",
+          "totalSeconds": 266.992,
+          "percent": 1.93,
+          "text": "4 mins"
         }
       ]
     }

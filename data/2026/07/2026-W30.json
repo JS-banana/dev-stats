@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-26T04:43:04.001Z",
+  "generatedAt": "2026-12-29T06:21:51.784Z",
   "week": {
     "id": "2026-W30",
     "start": "2026-07-20",
     "end": "2026-07-26"
   },
   "totals": {
-    "totalSeconds": 564033.06682,
-    "humanReadable": "156 hrs 41 mins",
-    "dailyAverageSeconds": 80576.15240285713,
-    "humanReadableDailyAverage": "22 hrs 23 mins"
+    "totalSeconds": 604793,
+    "humanReadable": "168 hrs",
+    "dailyAverageSeconds": 86399,
+    "humanReadableDailyAverage": "24 hrs"
   },
   "languages": [
     {
       "name": "Other",
-      "totalSeconds": 509585.56469299993,
-      "percent": 90.3,
-      "text": "141 hrs 33 mins"
+      "totalSeconds": 550345.497873,
+      "percent": 91,
+      "text": "152 hrs 52 mins"
     },
     {
       "name": "Markdown",
       "totalSeconds": 25617.490757000003,
-      "percent": 4.5,
+      "percent": 4.2,
       "text": "7 hrs 7 mins"
     },
     {
       "name": "TypeScript",
       "totalSeconds": 23205.604969,
-      "percent": 4.1,
+      "percent": 3.8,
       "text": "6 hrs 27 mins"
     },
     {
       "name": "JSON",
       "totalSeconds": 2586.9256020000003,
-      "percent": 0.5,
+      "percent": 0.4,
       "text": "43 mins"
     },
     {
@@ -122,7 +122,7 @@
     "agentTotalCost": 0,
     "inputTokens": 391830492,
     "outputTokens": 2418496,
-    "promptEventsTotal": 114,
+    "promptEventsTotal": 115,
     "sessions": 39,
     "agents": []
   },
@@ -507,8 +507,8 @@
     },
     {
       "date": "2026-07-26",
-      "totalSeconds": 45639.06682,
-      "humanReadable": "12 hrs 40 mins",
+      "totalSeconds": 86399,
+      "humanReadable": "23 hrs 59 mins",
       "ai": {
         "additions": 0,
         "deletions": 0,
@@ -521,21 +521,21 @@
         "agentTotalCost": 0,
         "inputTokens": 0,
         "outputTokens": 0,
-        "promptEventsTotal": 1,
+        "promptEventsTotal": 2,
         "sessions": 1,
         "agents": []
       },
       "languages": [
         {
           "name": "Other",
-          "totalSeconds": 44850.692744,
-          "percent": 98.27,
-          "text": "12 hrs 27 mins"
+          "totalSeconds": 85610.625924,
+          "percent": 99.09,
+          "text": "23 hrs 46 mins"
         },
         {
           "name": "TypeScript",
           "totalSeconds": 788.374076,
-          "percent": 1.73,
+          "percent": 0.91,
           "text": "13 mins"
         }
       ]

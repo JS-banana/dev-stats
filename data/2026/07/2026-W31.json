@@ -1,59 +1,65 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-02T04:39:20.802Z",
+  "generatedAt": "2026-12-29T06:21:51.784Z",
   "week": {
     "id": "2026-W31",
     "start": "2026-07-27",
     "end": "2026-08-02"
   },
   "totals": {
-    "totalSeconds": 310151.387333,
-    "humanReadable": "86 hrs 9 mins",
-    "dailyAverageSeconds": 44307.34104757143,
-    "humanReadableDailyAverage": "12 hrs 18 mins"
+    "totalSeconds": 325368.54838700005,
+    "humanReadable": "90 hrs 23 mins",
+    "dailyAverageSeconds": 46481.22119814286,
+    "humanReadableDailyAverage": "12 hrs 55 mins"
   },
   "languages": [
     {
       "name": "Other",
-      "totalSeconds": 242122.76151900002,
-      "percent": 78.1,
-      "text": "67 hrs 15 mins"
+      "totalSeconds": 242356.11442800003,
+      "percent": 74.5,
+      "text": "67 hrs 19 mins"
     },
     {
       "name": "Markdown",
-      "totalSeconds": 35130.637115,
-      "percent": 11.3,
-      "text": "9 hrs 46 mins"
+      "totalSeconds": 48750.419259999995,
+      "percent": 15,
+      "text": "13 hrs 33 mins"
     },
     {
       "name": "TypeScript",
       "totalSeconds": 24922.886952000004,
-      "percent": 8,
+      "percent": 7.7,
       "text": "6 hrs 55 mins"
     },
     {
       "name": "JSON",
-      "totalSeconds": 5446.594236,
-      "percent": 1.8,
-      "text": "1 hr 31 mins"
+      "totalSeconds": 6338.356236,
+      "percent": 1.9,
+      "text": "1 hr 46 mins"
     },
     {
       "name": "JavaScript",
       "totalSeconds": 784.5907290000001,
-      "percent": 0.3,
+      "percent": 0.2,
       "text": "13 mins"
     },
     {
       "name": "Python",
-      "totalSeconds": 702.603,
+      "totalSeconds": 715.563,
       "percent": 0.2,
       "text": "12 mins"
     },
     {
       "name": "Git Config",
-      "totalSeconds": 608.166,
+      "totalSeconds": 619.6020000000001,
       "percent": 0.2,
       "text": "10 mins"
+    },
+    {
+      "name": "Text",
+      "totalSeconds": 447.868,
+      "percent": 0.1,
+      "text": "7 mins"
     },
     {
       "name": "Image (jpeg)",
@@ -105,19 +111,19 @@
     }
   ],
   "ai": {
-    "additions": 10647,
-    "deletions": 665,
-    "humanAdditions": 163,
-    "humanDeletions": 575,
-    "lineChangesTotal": 11312,
-    "humanLineChangesTotal": 738,
-    "aiSharePercent": 93.9,
-    "humanSharePercent": 6.1,
+    "additions": 11433,
+    "deletions": 736,
+    "humanAdditions": 247,
+    "humanDeletions": 589,
+    "lineChangesTotal": 12169,
+    "humanLineChangesTotal": 836,
+    "aiSharePercent": 93.6,
+    "humanSharePercent": 6.4,
     "agentTotalCost": 0,
-    "inputTokens": 291203671,
-    "outputTokens": 1314632,
-    "promptEventsTotal": 384,
-    "sessions": 44,
+    "inputTokens": 312880281,
+    "outputTokens": 1769212,
+    "promptEventsTotal": 433,
+    "sessions": 58,
     "agents": []
   },
   "days": [
@@ -477,36 +483,60 @@
     },
     {
       "date": "2026-08-02",
-      "totalSeconds": 5091.48997,
-      "humanReadable": "1 hr 24 mins",
+      "totalSeconds": 20308.651024,
+      "humanReadable": "5 hrs 38 mins",
       "ai": {
-        "additions": 0,
-        "deletions": 0,
-        "humanAdditions": 50,
-        "humanDeletions": 65,
-        "lineChangesTotal": 0,
-        "humanLineChangesTotal": 115,
-        "aiSharePercent": 0,
-        "humanSharePercent": 100,
+        "additions": 786,
+        "deletions": 71,
+        "humanAdditions": 134,
+        "humanDeletions": 79,
+        "lineChangesTotal": 857,
+        "humanLineChangesTotal": 213,
+        "aiSharePercent": 80.1,
+        "humanSharePercent": 19.9,
         "agentTotalCost": 0,
-        "inputTokens": 391537,
-        "outputTokens": 3379,
-        "promptEventsTotal": 7,
-        "sessions": 4,
+        "inputTokens": 22068147,
+        "outputTokens": 457959,
+        "promptEventsTotal": 56,
+        "sessions": 18,
         "agents": []
       },
       "languages": [
         {
           "name": "Markdown",
-          "totalSeconds": 3364.006709,
-          "percent": 66.07,
-          "text": "56 mins"
+          "totalSeconds": 16983.788854,
+          "percent": 83.63,
+          "text": "4 hrs 43 mins"
         },
         {
           "name": "Other",
-          "totalSeconds": 1727.483261,
-          "percent": 33.93,
-          "text": "28 mins"
+          "totalSeconds": 1960.83617,
+          "percent": 9.66,
+          "text": "32 mins"
+        },
+        {
+          "name": "JSON",
+          "totalSeconds": 891.762,
+          "percent": 4.39,
+          "text": "14 mins"
+        },
+        {
+          "name": "Text",
+          "totalSeconds": 447.868,
+          "percent": 2.21,
+          "text": "7 mins"
+        },
+        {
+          "name": "Python",
+          "totalSeconds": 12.96,
+          "percent": 0.06,
+          "text": "12 secs"
+        },
+        {
+          "name": "Git Config",
+          "totalSeconds": 11.436,
+          "percent": 0.06,
+          "text": "11 secs"
         }
       ]
     }
