@@ -93,7 +93,7 @@ describe("renderAiStatsCard", () => {
     expect(svg).toContain("96");
     expect(svg).toContain("1,764");
     expect(svg).toContain("Total Tokens");
-    expect(svg).toContain("AI Cost");
+    expect(svg).toContain("Est. AI Cost");
     expect(svg).toContain("AI Prompts");
     expect(svg).toContain("Line Changes");
     expect(svg).toContain("AI Share");

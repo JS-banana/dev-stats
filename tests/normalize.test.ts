@@ -87,3 +87,54 @@ describe("normalizeWakaTimeWeek", () => {
     ]);
   });
 });
+
+it("does not credit humans with 100% of changes when no lines changed", () => {
+  const archive = normalizeWakaTimeWeek(
+    { summaries: { data: [{ range: { date: "2026-05-25" }, grand_total: { total_seconds: 0 } }] } },
+    {
+      week: { id: "2026-W22", start: "2026-05-25", end: "2026-05-31" },
+      generatedAt: "2026-05-25T08:00:00Z",
+    },
+  );
+  expect(archive.ai.humanSharePercent).toBe(0);
+  expect(archive.days[0].ai.humanSharePercent).toBe(0);
+});
+
+it("prefers current model estimates over legacy agent fields without double counting", () => {
+  const daily = {
+    total_seconds: 55,
+    ai_model_total_cost: 2.5,
+    ai_agent_total_cost: 9,
+    ai_model_breakdown: [{ name: "Model", lines: 42, cost: 2.5 }],
+    ai_agent_breakdown: [{ name: "old", lines: 11, cost: 9 }],
+  };
+  const result = normalizeWakaTimeWeek(
+    {
+      summaries: {
+        data: [
+          { range: { date: "2026-12-28" }, grand_total: daily },
+          {
+            range: { date: "2026-12-29" },
+            grand_total: { ...daily, ai_model_total_cost: 0, ai_model_breakdown: [] },
+          },
+          {
+            range: { date: "2026-12-30" },
+            grand_total: {
+              ai_agent_total_cost: 1,
+              ai_agent_breakdown: [{ name: "old", lines: 7, cost: 1 }],
+            },
+          },
+        ],
+      },
+    },
+    {
+      week: { id: "2026-W53", start: "2026-12-28", end: "2027-01-03" },
+      generatedAt: "2026-12-30T03:00:00Z",
+    },
+  );
+  expect(result.ai.agentTotalCost).toBe(3.5);
+  expect(result.ai.agents).toEqual([
+    { name: "Model", lines: 42, cost: 2.5 },
+    { name: "old", lines: 7, cost: 1 },
+  ]);
+});

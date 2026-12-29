@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-13T06:12:02.013Z",
+  "generatedAt": "2026-12-29T06:21:51.784Z",
   "week": {
     "id": "2026-W37",
     "start": "2026-09-07",
     "end": "2026-09-13"
   },
   "totals": {
-    "totalSeconds": 116465.36709100001,
-    "humanReadable": "32 hrs 21 mins",
-    "dailyAverageSeconds": 16637.909584428573,
-    "humanReadableDailyAverage": "4 hrs 37 mins"
+    "totalSeconds": 116936.123091,
+    "humanReadable": "32 hrs 29 mins",
+    "dailyAverageSeconds": 16705.16044157143,
+    "humanReadableDailyAverage": "4 hrs 38 mins"
   },
   "languages": [
     {
       "name": "Markdown",
-      "totalSeconds": 42111.552326,
-      "percent": 36.2,
-      "text": "11 hrs 42 mins"
+      "totalSeconds": 42582.308326,
+      "percent": 36.4,
+      "text": "11 hrs 50 mins"
     },
     {
       "name": "TypeScript",
       "totalSeconds": 31662.306483,
-      "percent": 27.2,
+      "percent": 27.1,
       "text": "8 hrs 48 mins"
     },
     {
       "name": "Other",
       "totalSeconds": 24258.286111,
-      "percent": 20.8,
+      "percent": 20.7,
       "text": "6 hrs 44 mins"
     },
     {
@@ -141,19 +141,19 @@
     }
   ],
   "ai": {
-    "additions": 16149,
+    "additions": 16695,
     "deletions": 321,
     "humanAdditions": 160,
     "humanDeletions": 318,
-    "lineChangesTotal": 16470,
+    "lineChangesTotal": 17016,
     "humanLineChangesTotal": 478,
-    "aiSharePercent": 97.2,
-    "humanSharePercent": 2.8,
+    "aiSharePercent": 97.3,
+    "humanSharePercent": 2.7,
     "agentTotalCost": 0,
-    "inputTokens": 112871052,
-    "outputTokens": 2405695,
-    "promptEventsTotal": 299,
-    "sessions": 170,
+    "inputTokens": 113040611,
+    "outputTokens": 2419011,
+    "promptEventsTotal": 300,
+    "sessions": 171,
     "agents": []
   },
   "days": [
@@ -651,25 +651,32 @@
     },
     {
       "date": "2026-09-13",
-      "totalSeconds": 0,
-      "humanReadable": "0 secs",
+      "totalSeconds": 470.756,
+      "humanReadable": "7 mins",
       "ai": {
-        "additions": 0,
+        "additions": 546,
         "deletions": 0,
         "humanAdditions": 0,
         "humanDeletions": 0,
-        "lineChangesTotal": 0,
+        "lineChangesTotal": 546,
         "humanLineChangesTotal": 0,
-        "aiSharePercent": 0,
-        "humanSharePercent": 100,
+        "aiSharePercent": 100,
+        "humanSharePercent": 0,
         "agentTotalCost": 0,
-        "inputTokens": 0,
-        "outputTokens": 0,
-        "promptEventsTotal": 0,
-        "sessions": 0,
+        "inputTokens": 169559,
+        "outputTokens": 13316,
+        "promptEventsTotal": 1,
+        "sessions": 1,
         "agents": []
       },
-      "languages": []
+      "languages": [
+        {
+          "name": "Markdown",
+          "totalSeconds": 470.756,
+          "percent": 100,
+          "text": "7 mins"
+        }
+      ]
     }
   ]
 }

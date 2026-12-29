@@ -1,70 +1,70 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-11T07:13:47.801Z",
+  "generatedAt": "2026-12-29T06:21:51.784Z",
   "week": {
     "id": "2026-W41",
     "start": "2026-10-05",
     "end": "2026-10-11"
   },
   "totals": {
-    "totalSeconds": 45530.411815,
-    "humanReadable": "12 hrs 39 mins",
-    "dailyAverageSeconds": 6504.344545,
-    "humanReadableDailyAverage": "1 hr 48 mins"
+    "totalSeconds": 54069.846815,
+    "humanReadable": "15 hrs 1 min",
+    "dailyAverageSeconds": 7724.263830714285,
+    "humanReadableDailyAverage": "2 hrs 9 mins"
   },
   "languages": [
     {
       "name": "Markdown",
-      "totalSeconds": 12462.999464,
-      "percent": 27.4,
-      "text": "3 hrs 28 mins"
+      "totalSeconds": 13948.067464,
+      "percent": 25.8,
+      "text": "3 hrs 52 mins"
     },
     {
       "name": "TypeScript",
-      "totalSeconds": 11254.708999999999,
-      "percent": 24.7,
-      "text": "3 hrs 8 mins"
+      "totalSeconds": 13937.842999999999,
+      "percent": 25.8,
+      "text": "3 hrs 52 mins"
     },
     {
       "name": "Other",
-      "totalSeconds": 9219.263351,
-      "percent": 20.2,
-      "text": "2 hrs 34 mins"
+      "totalSeconds": 12295.053350999999,
+      "percent": 22.7,
+      "text": "3 hrs 25 mins"
     },
     {
       "name": "JavaScript",
-      "totalSeconds": 3760.353,
-      "percent": 8.3,
-      "text": "1 hr 3 mins"
+      "totalSeconds": 3917.073,
+      "percent": 7.2,
+      "text": "1 hr 5 mins"
     },
     {
       "name": "Python",
       "totalSeconds": 3471.923,
-      "percent": 7.6,
+      "percent": 6.4,
       "text": "58 mins"
     },
     {
       "name": "JSON",
       "totalSeconds": 3174.761,
-      "percent": 7,
+      "percent": 5.9,
       "text": "53 mins"
     },
     {
       "name": "CSS",
-      "totalSeconds": 911.174,
-      "percent": 2,
-      "text": "15 mins"
+      "totalSeconds": 2049.897,
+      "percent": 3.8,
+      "text": "34 mins"
     },
     {
       "name": "Text",
       "totalSeconds": 747.014,
-      "percent": 1.6,
+      "percent": 1.4,
       "text": "12 mins"
     },
     {
       "name": "YAML",
       "totalSeconds": 369.654,
-      "percent": 0.8,
+      "percent": 0.7,
       "text": "6 mins"
     },
     {
@@ -75,19 +75,19 @@
     }
   ],
   "ai": {
-    "additions": 4304,
-    "deletions": 203,
+    "additions": 4622,
+    "deletions": 228,
     "humanAdditions": 11,
     "humanDeletions": 14,
-    "lineChangesTotal": 4507,
+    "lineChangesTotal": 4850,
     "humanLineChangesTotal": 25,
-    "aiSharePercent": 99.4,
-    "humanSharePercent": 0.6,
+    "aiSharePercent": 99.5,
+    "humanSharePercent": 0.5,
     "agentTotalCost": 0,
-    "inputTokens": 12993181,
-    "outputTokens": 1511840,
-    "promptEventsTotal": 137,
-    "sessions": 53,
+    "inputTokens": 14716200,
+    "outputTokens": 1763099,
+    "promptEventsTotal": 142,
+    "sessions": 59,
     "agents": []
   },
   "days": [
@@ -343,25 +343,56 @@
     },
     {
       "date": "2026-10-11",
-      "totalSeconds": 0,
-      "humanReadable": "0 secs",
+      "totalSeconds": 8539.435,
+      "humanReadable": "2 hrs 22 mins",
       "ai": {
-        "additions": 0,
-        "deletions": 0,
+        "additions": 318,
+        "deletions": 25,
         "humanAdditions": 0,
         "humanDeletions": 0,
-        "lineChangesTotal": 0,
+        "lineChangesTotal": 343,
         "humanLineChangesTotal": 0,
-        "aiSharePercent": 0,
-        "humanSharePercent": 100,
+        "aiSharePercent": 100,
+        "humanSharePercent": 0,
         "agentTotalCost": 0,
-        "inputTokens": 0,
-        "outputTokens": 0,
-        "promptEventsTotal": 0,
-        "sessions": 0,
+        "inputTokens": 1723019,
+        "outputTokens": 251259,
+        "promptEventsTotal": 5,
+        "sessions": 6,
         "agents": []
       },
-      "languages": []
+      "languages": [
+        {
+          "name": "Other",
+          "totalSeconds": 3075.79,
+          "percent": 36.02,
+          "text": "51 mins"
+        },
+        {
+          "name": "TypeScript",
+          "totalSeconds": 2683.134,
+          "percent": 31.42,
+          "text": "44 mins"
+        },
+        {
+          "name": "Markdown",
+          "totalSeconds": 1485.068,
+          "percent": 17.39,
+          "text": "24 mins"
+        },
+        {
+          "name": "CSS",
+          "totalSeconds": 1138.723,
+          "percent": 13.33,
+          "text": "18 mins"
+        },
+        {
+          "name": "JavaScript",
+          "totalSeconds": 156.72,
+          "percent": 1.84,
+          "text": "2 mins"
+        }
+      ]
     }
   ]
 }

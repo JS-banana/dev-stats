@@ -20,3 +20,13 @@ describe("project configuration", () => {
     expect(agents).not.toContain("docs/plan/development-plan.md");
   });
 });
+
+it("isolates previews and keeps live credentials out of PR verification", async () => {
+  const pkg = JSON.parse(await readFile("package.json", "utf8"));
+  expect(pkg.scripts.preview).toContain("--root .preview");
+  const verify = await readFile(".github/workflows/verify.yml", "utf8");
+  expect(verify).not.toContain("secrets.");
+  expect(verify).not.toContain("contents: write");
+  const update = await readFile(".github/workflows/update-wakatime.yml", "utf8");
+  expect(update).toContain("npm run backfill -- --previous");
+});

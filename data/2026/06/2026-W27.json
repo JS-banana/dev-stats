@@ -1,83 +1,89 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-05T05:08:42.629Z",
+  "generatedAt": "2026-12-29T06:29:19.360Z",
   "week": {
     "id": "2026-W27",
     "start": "2026-06-29",
     "end": "2026-07-05"
   },
   "totals": {
-    "totalSeconds": 83435.230632,
-    "humanReadable": "23 hrs 11 mins",
-    "dailyAverageSeconds": 11919.318661714287,
-    "humanReadableDailyAverage": "3 hrs 19 mins"
+    "totalSeconds": 96956.016919,
+    "humanReadable": "26 hrs 56 mins",
+    "dailyAverageSeconds": 13850.859559857143,
+    "humanReadableDailyAverage": "3 hrs 51 mins"
   },
   "languages": [
     {
       "name": "Markdown",
-      "totalSeconds": 28767.880166999996,
-      "percent": 34.5,
-      "text": "7 hrs 59 mins"
+      "totalSeconds": 34922.0752,
+      "percent": 36,
+      "text": "9 hrs 42 mins"
     },
     {
       "name": "TypeScript",
-      "totalSeconds": 26801.473625,
-      "percent": 32.1,
-      "text": "7 hrs 27 mins"
+      "totalSeconds": 29280.508625,
+      "percent": 30.2,
+      "text": "8 hrs 8 mins"
     },
     {
       "name": "Other",
-      "totalSeconds": 13088.499690999999,
-      "percent": 15.7,
-      "text": "3 hrs 38 mins"
+      "totalSeconds": 15297.246944999999,
+      "percent": 15.8,
+      "text": "4 hrs 15 mins"
     },
     {
       "name": "Python",
       "totalSeconds": 6678.406655,
-      "percent": 8,
+      "percent": 6.9,
       "text": "1 hr 51 mins"
     },
     {
       "name": "JSON",
-      "totalSeconds": 2582.486494,
-      "percent": 3.1,
-      "text": "43 mins"
+      "totalSeconds": 3483.6494940000002,
+      "percent": 3.6,
+      "text": "58 mins"
     },
     {
       "name": "YAML",
       "totalSeconds": 1799.3639999999998,
-      "percent": 2.2,
+      "percent": 1.9,
       "text": "30 mins"
     },
     {
       "name": "TOML",
       "totalSeconds": 1538.5659999999998,
-      "percent": 1.8,
+      "percent": 1.6,
       "text": "26 mins"
     },
     {
       "name": "JavaScript",
-      "totalSeconds": 1184.778,
+      "totalSeconds": 1375.7150000000001,
       "percent": 1.4,
-      "text": "20 mins"
+      "text": "23 mins"
+    },
+    {
+      "name": "CSS",
+      "totalSeconds": 1023.582,
+      "percent": 1.1,
+      "text": "17 mins"
+    },
+    {
+      "name": "Git Config",
+      "totalSeconds": 657.1120000000001,
+      "percent": 0.7,
+      "text": "11 mins"
     },
     {
       "name": "Bash",
-      "totalSeconds": 441.578,
-      "percent": 0.5,
-      "text": "7 mins"
+      "totalSeconds": 550.578,
+      "percent": 0.6,
+      "text": "9 mins"
     },
     {
       "name": "shell script",
       "totalSeconds": 282,
       "percent": 0.3,
       "text": "5 mins"
-    },
-    {
-      "name": "Git Config",
-      "totalSeconds": 200.985,
-      "percent": 0.2,
-      "text": "3 mins"
     },
     {
       "name": "MDX",
@@ -92,12 +98,6 @@
       "text": "0 mins"
     },
     {
-      "name": "CSS",
-      "totalSeconds": 2,
-      "percent": 0,
-      "text": "0 mins"
-    },
-    {
       "name": "TSConfig",
       "totalSeconds": 0.213,
       "percent": 0,
@@ -105,29 +105,34 @@
     }
   ],
   "ai": {
-    "additions": 7103,
-    "deletions": 91,
-    "humanAdditions": 145,
-    "humanDeletions": 262,
-    "lineChangesTotal": 7194,
-    "humanLineChangesTotal": 407,
-    "aiSharePercent": 94.6,
-    "humanSharePercent": 5.4,
-    "agentTotalCost": 1209.9122399999999,
-    "inputTokens": 237595471,
-    "outputTokens": 1204055,
-    "promptEventsTotal": 155,
-    "sessions": 30,
+    "additions": 11418,
+    "deletions": 184,
+    "humanAdditions": 161,
+    "humanDeletions": 415,
+    "lineChangesTotal": 11602,
+    "humanLineChangesTotal": 576,
+    "aiSharePercent": 95.3,
+    "humanSharePercent": 4.7,
+    "agentTotalCost": 1359.015453,
+    "inputTokens": 301211978,
+    "outputTokens": 1546752,
+    "promptEventsTotal": 221,
+    "sessions": 59,
     "agents": [
       {
         "name": "GPT",
-        "lines": 5761,
-        "cost": 884.037715
+        "lines": 10059,
+        "cost": 1030.3927330000001
       },
       {
         "name": "Opus",
         "lines": 1228,
         "cost": 317.23336
+      },
+      {
+        "name": "OMP",
+        "lines": 9,
+        "cost": 0
       },
       {
         "name": "Sonnet",
@@ -143,6 +148,21 @@
         "name": "Composer",
         "lines": 0,
         "cost": 2.325969
+      },
+      {
+        "name": "DeepSeek",
+        "lines": 0,
+        "cost": 2.34126
+      },
+      {
+        "name": "Codex-Vscode",
+        "lines": 0,
+        "cost": 0.406935
+      },
+      {
+        "name": "Fable",
+        "lines": 0,
+        "cost": 0
       }
     ]
   },
@@ -612,84 +632,104 @@
     },
     {
       "date": "2026-07-05",
-      "totalSeconds": 8972.528,
-      "humanReadable": "2 hrs 29 mins",
+      "totalSeconds": 22493.314287,
+      "humanReadable": "6 hrs 14 mins",
       "ai": {
-        "additions": 101,
-        "deletions": 0,
-        "humanAdditions": 23,
-        "humanDeletions": 37,
-        "lineChangesTotal": 101,
-        "humanLineChangesTotal": 60,
-        "aiSharePercent": 62.7,
-        "humanSharePercent": 37.3,
-        "agentTotalCost": 50.40723,
-        "inputTokens": 9850656,
-        "outputTokens": 38465,
-        "promptEventsTotal": 45,
-        "sessions": 3,
+        "additions": 4416,
+        "deletions": 93,
+        "humanAdditions": 39,
+        "humanDeletions": 190,
+        "lineChangesTotal": 4509,
+        "humanLineChangesTotal": 229,
+        "aiSharePercent": 95.2,
+        "humanSharePercent": 4.8,
+        "agentTotalCost": 199.510443,
+        "inputTokens": 73467163,
+        "outputTokens": 381162,
+        "promptEventsTotal": 111,
+        "sessions": 32,
         "agents": [
           {
             "name": "GPT",
-            "lines": 101,
-            "cost": 50.40723
+            "lines": 4399,
+            "cost": 196.762248
+          },
+          {
+            "name": "OMP",
+            "lines": 9,
+            "cost": 0
+          },
+          {
+            "name": "DeepSeek",
+            "lines": 0,
+            "cost": 2.34126
+          },
+          {
+            "name": "Codex-Vscode",
+            "lines": 0,
+            "cost": 0.406935
+          },
+          {
+            "name": "Fable",
+            "lines": 0,
+            "cost": 0
           }
         ]
       },
       "languages": [
         {
           "name": "Markdown",
-          "totalSeconds": 6392.83459,
-          "percent": 71.25,
-          "text": "1 hr 46 mins"
+          "totalSeconds": 12547.029623,
+          "percent": 55.78,
+          "text": "3 hrs 29 mins"
         },
         {
           "name": "Other",
-          "totalSeconds": 1830.28341,
-          "percent": 20.4,
-          "text": "30 mins"
-        },
-        {
-          "name": "JSON",
-          "totalSeconds": 351.32,
-          "percent": 3.92,
-          "text": "5 mins"
-        },
-        {
-          "name": "Bash",
-          "totalSeconds": 305.876,
-          "percent": 3.41,
-          "text": "5 mins"
+          "totalSeconds": 4039.030664,
+          "percent": 17.96,
+          "text": "1 hr 7 mins"
         },
         {
           "name": "TypeScript",
-          "totalSeconds": 50,
-          "percent": 0.56,
-          "text": "50 secs"
+          "totalSeconds": 2529.035,
+          "percent": 11.24,
+          "text": "42 mins"
+        },
+        {
+          "name": "JSON",
+          "totalSeconds": 1252.483,
+          "percent": 5.57,
+          "text": "20 mins"
+        },
+        {
+          "name": "CSS",
+          "totalSeconds": 1023.582,
+          "percent": 4.55,
+          "text": "17 mins"
+        },
+        {
+          "name": "Git Config",
+          "totalSeconds": 463.932,
+          "percent": 2.06,
+          "text": "7 mins"
+        },
+        {
+          "name": "Bash",
+          "totalSeconds": 414.876,
+          "percent": 1.84,
+          "text": "6 mins"
+        },
+        {
+          "name": "JavaScript",
+          "totalSeconds": 191.937,
+          "percent": 0.85,
+          "text": "3 mins"
         },
         {
           "name": "YAML",
           "totalSeconds": 31.196,
-          "percent": 0.35,
+          "percent": 0.14,
           "text": "31 secs"
-        },
-        {
-          "name": "Git Config",
-          "totalSeconds": 7.805,
-          "percent": 0.09,
-          "text": "7 secs"
-        },
-        {
-          "name": "CSS",
-          "totalSeconds": 2,
-          "percent": 0.02,
-          "text": "2 secs"
-        },
-        {
-          "name": "JavaScript",
-          "totalSeconds": 1,
-          "percent": 0.01,
-          "text": "1 sec"
         },
         {
           "name": "TSConfig",

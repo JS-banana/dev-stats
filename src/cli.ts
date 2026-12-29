@@ -1,10 +1,17 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { writeArchiveArtifacts, type ArchiveWriteResult } from "./archive/write.js";
-import { getIsoWeekWindow } from "./date/week.js";
+import {
+  archiveFile,
+  assertNoLoss,
+  writeArchiveArtifacts,
+  type ArchiveWriteResult,
+} from "./archive/write.js";
+import { calendarDate, getIsoWeekWindow } from "./date/week.js";
 import { WakaTimeClient } from "./wakatime/client.js";
+import { checkedDays } from "./wakatime/validate.js";
 import { normalizeWakaTimeWeek } from "./wakatime/normalize.js";
 import type { WakaTimeBundle, WeeklyArchive } from "./wakatime/types.js";
 
@@ -17,7 +24,7 @@ interface CliOptions {
   root: string;
   fixture?: string;
   now: Date;
-  timezone?: string;
+  timezone: string;
 }
 
 export interface CliRunResult extends ArchiveWriteResult {
@@ -28,6 +35,7 @@ function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
     root: process.cwd(),
     now: new Date(),
+    timezone: "Asia/Shanghai",
   };
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -74,15 +82,16 @@ async function fetchBundle(options: CliOptions, deps: CliDependencies): Promise<
     throw new Error("WAKATIME_API_KEY is required");
   }
 
-  const week = getIsoWeekWindow(options.now);
+  const today = calendarDate(options.now, options.timezone);
+  const week = getIsoWeekWindow(new Date(today));
   const client = new WakaTimeClient({ apiKey, fetch: deps.fetch });
   const summaries = await client.fetchSummaries({
     start: week.start,
-    end: week.end,
+    end: today,
     timezone: options.timezone,
   });
 
-  return { summaries };
+  return { summaries: { data: checkedDays(summaries.data, week.start, today) } };
 }
 
 export async function runCli(
@@ -92,9 +101,14 @@ export async function runCli(
   const options = parseArgs(argv);
   const bundle = await fetchBundle(options, { env: process.env, ...deps });
   const archive = normalizeWakaTimeWeek(bundle, {
-    week: getIsoWeekWindow(options.now),
+    week: getIsoWeekWindow(new Date(calendarDate(options.now, options.timezone))),
     generatedAt: options.now.toISOString(),
   });
+  const path = archiveFile(options.root, archive.week);
+  if (!options.fixture && existsSync(path)) {
+    const previous: WeeklyArchive = JSON.parse(await readFile(path, "utf8"));
+    assertNoLoss(previous, archive);
+  }
   const result = await writeArchiveArtifacts(options.root, archive);
   return { ...result, week: archive.week };
 }

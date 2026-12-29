@@ -242,7 +242,7 @@ export function renderAiStatsCard(archive: WeeklyArchive, options?: CardRenderOp
   const totalLines = archive.ai.lineChangesTotal + archive.ai.humanLineChangesTotal;
   const rows = [
     metricRow("Total Tokens", formatTokenCount(totalTokens), 77, 0, "database"),
-    metricRow("AI Cost", formatCost(archive.ai.agentTotalCost), 113, 1, "dollar-sign"),
+    metricRow("Est. AI Cost", formatCost(archive.ai.agentTotalCost), 113, 1, "dollar-sign"),
     metricRow("AI Prompts", formatInteger(archive.ai.promptEventsTotal), 149, 2, "message-circle"),
     metricRow("Line Changes", formatInteger(totalLines), 185, 3, "code"),
     donutChart(archive.ai.aiSharePercent, theme),

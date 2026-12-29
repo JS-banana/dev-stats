@@ -37,19 +37,25 @@ describe("runCli", () => {
     );
   });
 
-  it("fetches only ISO week summaries for live updates", async () => {
+  it("uses local Monday at a UTC Sunday boundary and excludes future days", async () => {
     const calls: string[] = [];
     const fetchMock = (async (input: string | URL | Request) => {
       calls.push(String(input));
-      return new Response(JSON.stringify({ data: [] }));
+      return Response.json({
+        data: [
+          { range: { date: "2026-12-28" }, grand_total: { total_seconds: 120 }, languages: [] },
+        ],
+      });
     }) as typeof fetch;
 
-    await runCli(
+    const result = await runCli(
       [
         "--root",
         await mkdtemp(join(tmpdir(), "ai-wakatime-cli-")),
         "--now",
-        "2026-05-30T00:00:00.000Z",
+        "2026-12-27T17:00:00.000Z",
+        "--timezone",
+        "Asia/Shanghai",
       ],
       {
         env: { WAKATIME_API_KEY: "secret" },
@@ -57,8 +63,35 @@ describe("runCli", () => {
       },
     );
 
+    const week = JSON.parse(await readFile(result.archivePath, "utf8"));
+    expect(week.week.end).toBe("2027-01-03");
+    expect(week.totals.dailyAverageSeconds).toBe(120);
     expect(calls).toEqual([
-      "https://wakatime.com/api/v1/users/current/summaries?start=2026-05-25&end=2026-05-31",
+      "https://api.wakatime.com/api/v1/users/current/summaries?start=2026-12-28&end=2026-12-28&timezone=Asia%2FShanghai",
     ]);
   });
+});
+
+it("does not replace live JSON or cards with a lower reading", async () => {
+  const root = await mkdtemp(join(tmpdir(), "dev-stats-"));
+  const args = ["--root", root, "--now", "2026-12-28T06:00:00Z"];
+  const deps = (seconds: number) => ({
+    env: { WAKATIME_API_KEY: "test" },
+    fetch: async () =>
+      Response.json({
+        data: [
+          {
+            range: { date: "2026-12-28" },
+            grand_total: { total_seconds: seconds },
+            languages: [{ name: "TypeScript", total_seconds: seconds }],
+          },
+        ],
+      }),
+  });
+  const result = await runCli(args, deps(240));
+  const json = await readFile(result.archivePath, "utf8");
+  const svg = await readFile(result.cards.languagePath, "utf8");
+  await expect(runCli(args, deps(0))).rejects.toThrow("Activity decreased");
+  expect(await readFile(result.archivePath, "utf8")).toBe(json);
+  expect(await readFile(result.cards.languagePath, "utf8")).toBe(svg);
 });

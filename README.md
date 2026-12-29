@@ -1,6 +1,6 @@
 # Dev Stats
 
-[![Tests](https://github.com/JS-banana/dev-stats/actions/workflows/update-wakatime.yml/badge.svg)](https://github.com/JS-banana/dev-stats/actions)
+[![Archive](https://github.com/JS-banana/dev-stats/actions/workflows/update-wakatime.yml/badge.svg)](https://github.com/JS-banana/dev-stats/actions)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![WakaTime](https://img.shields.io/badge/Powered%20by-WakaTime-orange?logo=wakatime&logoColor=white)](https://wakatime.com/)
@@ -26,15 +26,15 @@ Get your stats cards in 3 steps:
 
 ### 1. Fork this repo
 
-Click the **Fork** button at the top right of this page.
+Fork the repo and remove the sample owner's `data/` and `assets/` from your fork before the first sync. A public fork publishes normalized daily activity, languages, model names and usage. Keep the repository private if you do not want those details shared.
 
-### 2. Add your WakaTime API Key
+### 2. Add a personal WakaTime OAuth token
 
-1. Go to [WakaTime Settings](https://wakatime.com/settings/api-key) and copy your API key.
+1. Get a [personal OAuth token](https://wakatime.com/oauth) with `read_summaries` access. Keep the write-only plugin key in your editor.
 2. In your forked repo, go to **Settings > Secrets and variables > Actions**.
 3. Click **New repository secret**:
    - Name: `WAKATIME_API_KEY`
-   - Secret: your API key
+   - Secret: the OAuth token alone, without a `Bearer` prefix. The existing secret name is intentional.
 
 ### 3. Enable GitHub Actions
 
@@ -53,7 +53,22 @@ Done! Your SVG cards will be generated in `assets/` and updated daily.
 | **Language Stats** | Weekly coding time per language         | `wakatime-language.svg` | `wakatime-language-dark.svg` |
 | **AI Stats**       | AI tokens, cost, prompts & line changes | `wakatime-ai.svg`       | `wakatime-ai-dark.svg`       |
 
-All data is archived weekly as JSON in `data/YYYY/MM/YYYY-WW.json`, so you never lose historical stats—even after your free WakaTime account's retention period expires.
+Each ISO week has one JSON file under the Monday's year and month. The current week includes Monday through today in `Asia/Shanghai`, including idle days. The next sync after Sunday closes the previous week, including any activity after Sunday's run. AI cost is WakaTime's estimated model cost in USD, not a subscription bill. The archive keeps its existing `agentTotalCost` and `agents` names and accepts both current model fields and legacy agent fields.
+
+**Archive note for 2026.** Older AI observations can differ from later API calculations. We kept the original daily AI figures when a new reading decreased, including October 18. Treat the zero costs for W30–W44 as unknown. W30 includes near-continuous activity in the Other category. Recorded activity is not a timesheet.
+
+## Recovering missing weeks
+
+Run **Actions → Recover missing WakaTime weeks** with a starting Monday such as `2026-06-08`. Only absent, closed weeks with seven distinct dated summaries are written. The workflow leaves existing JSON and current cards alone. If some requests fail, it commits complete weeks and reports the gaps. Run again after fixing access. Two consecutive default-branch update failures open one tracking issue when Issues are enabled. The next successful update closes it.
+
+For local recovery, export `WAKATIME_API_KEY` in the shell or use an uncompressed [daily JSON export](https://wakatime.com/settings) outside the repo. Input may be an array, `days` or `data`, with `date` or `range.date` and `grand_total.total_seconds` on each day. Keep raw exports private.
+
+```bash
+npm run backfill -- --from 2026-06-08
+npm run backfill -- --from 2026-06-08 --file /path/to/daily.json
+```
+
+Use `--refresh` only to recheck existing closed weeks against complete data. Review the diff before committing. A drop in recorded time, tokens, line changes, prompts or estimated cost blocks that week's replacement. Confirm corrections separately. Updates and recovery accept `--timezone` for a different IANA zone. Use the same zone for both.
 
 ---
 
@@ -69,7 +84,7 @@ All data is archived weekly as JSON in `data/YYYY/MM/YYYY-WW.json`, so you never
 
 ## 📖 Embed in Your README
 
-Copy and paste into your README.md:
+Replace `JS-banana/dev-stats` in these examples with your own repository path.
 
 **Light theme:**
 
@@ -134,39 +149,40 @@ Copy and paste into your README.md:
 ### Prerequisites
 
 - Node.js >= 22
-- WakaTime account with [API key](https://wakatime.com/settings/api-key)
+- WakaTime account with [OAuth token](https://wakatime.com/oauth)
 
 ### Installation
 
 ```bash
 git clone https://github.com/JS-banana/dev-stats.git
 cd dev-stats
-npm install
+npm ci
 cp .env.example .env
 ```
 
-Add your API key to `.env`:
+Set `WAKATIME_API_KEY` in the shell, or add the OAuth token to the ignored `.env` and explicitly load it for a local update.
 
-```text
-WAKATIME_API_KEY=your_key_here
+```bash
+node --env-file=.env --import tsx src/cli.ts
 ```
 
 ### Commands
 
 ```bash
+npm run check:archive # Check dates and totals from the first archive through today
 npm test              # Run tests
 npm run lint          # Lint code
 npm run format:check  # Check formatting
 npm run build         # Build TypeScript
 npm run update        # Fetch WakaTime data and generate artifacts
-npm run preview       # Generate preview with test fixtures (no API key needed)
+npm run preview       # Write fixtures to .preview/public/preview.html (no token)
 ```
 
 ### Environment Variables
 
-| Variable           | Description           | Required |
-| ------------------ | --------------------- | -------- |
-| `WAKATIME_API_KEY` | Your WakaTime API key | Yes      |
+| Variable           | Description                            | Required |
+| ------------------ | -------------------------------------- | -------- |
+| `WAKATIME_API_KEY` | OAuth token with read_summaries access | Yes      |
 
 </details>
 
