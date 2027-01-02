@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T08:23:57.033Z",
+  "generatedAt": "2027-01-02T07:46:05.075Z",
   "week": {
     "id": "2026-W53",
     "start": "2026-12-28",
@@ -9,8 +9,8 @@
   "totals": {
     "totalSeconds": 2022.471,
     "humanReadable": "34 mins",
-    "dailyAverageSeconds": 404.4942,
-    "humanReadableDailyAverage": "7 mins"
+    "dailyAverageSeconds": 337.0785,
+    "humanReadableDailyAverage": "6 mins"
   },
   "languages": [
     {
@@ -158,6 +158,28 @@
     },
     {
       "date": "2027-01-01",
+      "totalSeconds": 0,
+      "humanReadable": "0 secs",
+      "ai": {
+        "additions": 0,
+        "deletions": 0,
+        "humanAdditions": 0,
+        "humanDeletions": 0,
+        "lineChangesTotal": 0,
+        "humanLineChangesTotal": 0,
+        "aiSharePercent": 0,
+        "humanSharePercent": 0,
+        "agentTotalCost": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "promptEventsTotal": 0,
+        "sessions": 0,
+        "agents": []
+      },
+      "languages": []
+    },
+    {
+      "date": "2027-01-02",
       "totalSeconds": 0,
       "humanReadable": "0 secs",
       "ai": {
